@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blackjack — démo interactive | Martin Poirier</title>
+<meta name="description" content="Jeu de blackjack complet en JavaScript pur : sabot, distribution, séparation de paires, doublement, croupier automatique, gestion de bankroll. Démo par Martin Poirier.">
+<style>
+  :root{
+    --felt:#0d4a2f; --felt2:#0a3a25; --ink:#e8eef7; --muted:#93a4bb;
+    --gold:#e3b341; --red:#e5484d; --line:rgba(255,255,255,.14);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  body{
+    margin:0; min-height:100vh; color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:
+      radial-gradient(120% 90% at 50% -10%, #146b45 0%, var(--felt) 42%, var(--felt2) 78%, #062418 100%);
+    display:flex; flex-direction:column; align-items:center; padding:18px 14px 40px;
+  }
+  header{text-align:center; margin-bottom:6px}
+  h1{font-size:clamp(1.1rem,3.4vw,1.45rem); margin:0; letter-spacing:.14em;
+     text-transform:uppercase; color:var(--gold); font-weight:800}
+  .brandline{font-size:.72rem; color:var(--muted); letter-spacing:.22em;
+             text-transform:uppercase; margin-top:6px}
+  .table{
+    width:100%; max-width:760px; margin-top:18px;
+    background:rgba(0,0,0,.18); border:1px solid var(--line);
+    border-radius:18px; padding:18px 16px 16px; backdrop-filter:blur(3px);
+  }
+  .rowhead{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px}
+  .label{font-size:.76rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
+  .score{
+    font-variant-numeric:tabular-nums; font-weight:800; font-size:.95rem;
+    background:rgba(255,255,255,.08); border:1px solid var(--line);
+    border-radius:999px; padding:3px 13px; min-width:58px; text-align:center;
+  }
+  .score.bust{color:var(--red); border-color:var(--red)}
+  .score.blackjack{color:var(--gold); border-color:var(--gold)}
+  .hand{display:flex; gap:8px; min-height:126px; align-items:center; flex-wrap:wrap; padding:4px 0 12px}
+  .hand:empty::after{content:"—"; color:var(--muted); font-size:.8rem}
+  .card{
+    width:84px; height:118px; border-radius:9px; background:#fdfdfb; color:#10192a;
+    position:relative; box-shadow:0 8px 18px rgba(0,0,0,.42), 0 0 0 1px rgba(0,0,0,.28);
+    flex:0 0 auto; padding:7px; display:flex; flex-direction:column; justify-content:space-between;
+    animation:deal .32s cubic-bezier(.2,.8,.3,1) both;
+  }
+  @keyframes deal{from{opacity:0; transform:translateY(-22px) rotate(-7deg) scale(.9)} to{opacity:1;transform:none}}
+  .card.red{color:#c91b28}
+  .corner{font-weight:800; line-height:1; font-size:.92rem; letter-spacing:-.04em}
+  .corner.bot{align-self:flex-end; transform:rotate(180deg)}
+  .pip{position:absolute; inset:0; display:grid; place-items:center; font-size:2.1rem; line-height:1}
+  /* face down */
+  .card.back{
+    background:
+      repeating-linear-gradient(45deg,#123a6b 0 7px,#0e2e56 7px 14px);
+    color:transparent; box-shadow:0 8px 18px rgba(0,0,0,.42), 0 0 0 1px rgba(255,255,255,.16) inset;
+  }
+  .card.back .corner,.card.back .pip{visibility:hidden}
+  .card.back::after{
+    content:""; position:absolute; inset:9px; border-radius:5px;
+    border:1px solid rgba(255,255,255,.28);
+    background:radial-gradient(circle at 50% 50%, rgba(255,255,255,.16) 0 2px, transparent 3px) 0 0/12px 12px;
+  }
+  .divider{height:1px; background:var(--line); margin:6px 0 14px}
+  .status{
+    text-align:center; min-height:26px; font-weight:700; font-size:.95rem;
+    letter-spacing:.02em; margin:4px 0 14px;
+  }
+  .status.win{color:#5ee79b} .status.lose{color:#ff8a8f} .status.push{color:var(--gold)}
+  .controls{display:flex; gap:9px; flex-wrap:wrap; justify-content:center}
+  button{
+    font:inherit; font-weight:700; font-size:.88rem; letter-spacing:.02em;
+    padding:11px 20px; border-radius:10px; cursor:pointer;
+    border:1px solid var(--line); background:rgba(255,255,255,.09); color:var(--ink);
+    transition:transform .1s, background .15s, opacity .15s;
+  }
+  button:hover:not(:disabled){background:rgba(255,255,255,.17)}
+  button:active:not(:disabled){transform:translateY(1px)}
+  button:disabled{opacity:.32; cursor:not-allowed}
+  button.primary{background:var(--gold); color:#1c1400; border-color:transparent}
+  button.primary:hover:not(:disabled){background:#f0c65a}
+  button.good{background:rgba(94,231,155,.18); border-color:rgba(94,231,155,.5); color:#9df3c2}
+  button.good:hover:not(:disabled){background:rgba(94,231,155,.3)}
+  footer{
+    margin-top:20px; max-width:760px; width:100%; display:flex; gap:14px;
+    justify-content:space-between; flex-wrap:wrap; font-size:.78rem; color:var(--muted);
+  }
+  footer b{color:var(--ink); font-variant-numeric:tabular-nums}
+  .chip{display:inline-flex; align-items:center; gap:6px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  .note{max-width:760px; width:100%; margin-top:22px; font-size:.8rem; color:var(--muted);
+        border-top:1px solid var(--line); padding-top:14px}
+  .note a{color:var(--gold)}
+
+  /* multi-hand (split) layout */
+  #playerArea{display:flex; gap:10px; flex-wrap:wrap; padding:4px 0 12px}
+  .handbox{
+    flex:1 1 300px; min-width:0; border:1px solid transparent; border-radius:12px;
+    padding:8px 10px 4px; transition:border-color .18s, background .18s;
+  }
+  .handbox.active{border-color:rgba(227,179,65,.65); background:rgba(227,179,65,.07)}
+  .handbox.done{opacity:.62}
+  .handbox .hand{min-height:0; padding:2px 0 6px}
+  .handbox .hand:empty::after{content:"—"}
+  .hmeta{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:2px}
+  .hmeta .score{font-size:.82rem; padding:2px 10px; min-width:46px}
+  /* single hand: the top score badge already shows it, avoid the duplicate */
+  #playerArea > .handbox:only-child .hmeta{display:none}
+  .tag{font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:800}
+  .tag.win{color:#5ee79b} .tag.lose{color:#ff8a8f} .tag.push{color:var(--gold)}
+  @media(max-width:520px){
+    .card{width:62px;height:90px;border-radius:7px;padding:5px}
+    .corner{font-size:.76rem} .pip{font-size:1.5rem} .hand{min-height:98px; gap:6px}
+    button{padding:10px 15px; font-size:.82rem}
+    .handbox{flex:1 1 100%; padding:6px 6px 2px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Blackjack</h1>
+  <div class="brandline">Démo interactive — JavaScript pur, sans librairie</div>
+</header>
+
+<main class="table">
+  <div class="rowhead">
+    <span class="label">Croupier</span>
+    <span class="score" id="dealerScore">—</span>
+  </div>
+  <div class="hand" id="dealerHand" aria-live="polite"></div>
+
+  <div class="divider"></div>
+
+  <div class="rowhead">
+    <span class="label">Toi</span>
+    <span class="score" id="playerScore">—</span>
+  </div>
+  <div id="playerArea"></div>
+
+  <div class="status" id="status">Clique sur « Distribuer » pour commencer.</div>
+
+  <div class="controls">
+    <button class="primary" id="dealBtn">Distribuer</button>
+    <button id="hitBtn" disabled>Tirer</button>
+    <button id="standBtn" disabled>Rester</button>
+    <button class="good" id="dblBtn" disabled>Doubler</button>
+    <button class="good" id="splitBtn" disabled>Séparer</button>
+    <button id="resetBtn">Réinitialiser</button>
+  </div>
+</main>
+
+<footer>
+  <span class="chip"><span class="dot"></span>Banque&nbsp;<b id="bank">100,00 $</b></span>
+  <span>Mise&nbsp;<b id="bet">10,00 $</b></span>
+  <span>Sabot&nbsp;<b id="deckCount">52</b>&nbsp;cartes</span>
+  <span>Main&nbsp;<b id="handNo">0</b></span>
+</footer>
+
+<div class="note">
+  Tout est calculé côté client : mélange Fisher–Yates, valeur de l'as flottante (1 ou 11),
+  séparation de paires (jusqu'à 4 mains), doublement sur les deux premières cartes,
+  croupier qui tire à 16 et reste à 17, blackjack naturel payé 3:2, égalité remboursée.
+  Le code source de cette page est lisible d'un coup d'œil — c'est le but d'une démo.
+  <br><br>
+  <a href="../index.html">&larr; Retour au portfolio</a>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const SUITS = [
+    { s: "spades",   g: "♠", red: false },
+    { s: "hearts",   g: "♥", red: true  },
+    { s: "diamonds", g: "♦", red: true  },
+    { s: "clubs",    g: "♣", red: false }
+  ];
+  const RANKS = [
+    { r: "A", v: 11 }, { r: "2", v: 2 }, { r: "3", v: 3 }, { r: "4", v: 4 },
+    { r: "5", v: 5 }, { r: "6", v: 6 }, { r: "7", v: 7 }, { r: "8", v: 8 },
+    { r: "9", v: 9 }, { r: "10", v: 10 }, { r: "J", v: 10 },
+    { r: "Q", v: 10 }, { r: "K", v: 10 }
+  ];
+
+  const START_BANK = 100;
+  const BET = 10;
+  const MAX_HANDS = 4;
+
+  const el = {
+    dealerHand: document.getElementById("dealerHand"),
+    playerArea: document.getElementById("playerArea"),
+    dealerScore: document.getElementById("dealerScore"),
+    playerScore: document.getElementById("playerScore"),
+    status: document.getElementById("status"),
+    dealBtn: document.getElementById("dealBtn"),
+    hitBtn: document.getElementById("hitBtn"),
+    standBtn: document.getElementById("standBtn"),
+    dblBtn: document.getElementById("dblBtn"),
+    splitBtn: document.getElementById("splitBtn"),
+    resetBtn: document.getElementById("resetBtn"),
+    bank: document.getElementById("bank"),
+    bet: document.getElementById("bet"),
+    deckCount: document.getElementById("deckCount"),
+    handNo: document.getElementById("handNo")
+  };
+
+  const money = n => n.toFixed(2).replace(".", ",") + " $";
+
+  let deck = [];
+  let bank = START_BANK;
+  let handNo = 0;
+  let dealer = [];
+  let hands = [];       // [{cards, bet, done, doubled, fromSplit, aces, result}]
+  let active = 0;       // index into hands
+  let inRound = false;
+  let busy = false;
+
+  /* ---------- deck ---------- */
+  function buildDeck() {
+    const d = [];
+    for (const suit of SUITS) for (const rank of RANKS) d.push({ ...rank, ...suit });
+    return d;
+  }
+
+  // Fisher–Yates
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function freshDeck() {
+    deck = shuffle(buildDeck());
+    el.deckCount.textContent = deck.length;
+  }
+
+  function draw() {
+    if (deck.length === 0) freshDeck();
+    const c = deck.pop();
+    el.deckCount.textContent = deck.length;
+    return c;
+  }
+
+  /* ---------- rules ---------- */
+  function value(cards) {
+    let total = 0, aces = 0;
+    for (const c of cards) {
+      total += c.v;
+      if (c.r === "A") aces++;
+    }
+    while (total > 21 && aces > 0) { total -= 10; aces--; }
+    return total;
+  }
+
+  // a natural only counts on the original two cards, never after a split
+  function isNatural(hand) {
+    return !hand.fromSplit && hand.cards.length === 2 && value(hand.cards) === 21;
+  }
+
+  // standard rule: any two ten-valued cards may be split, and equal ranks
+  function canSplit() {
+    if (busy || !inRound) return false;
+    const h = hands[active];
+    if (!h || h.done || h.cards.length !== 2) return false;
+    if (hands.length >= MAX_HANDS) return false;
+    if (bank < h.bet) return false;
+    return h.cards[0].v === h.cards[1].v || h.cards[0].r === h.cards[1].r;
+  }
+
+  function canDouble() {
+    if (busy || !inRound) return false;
+    const h = hands[active];
+    if (!h || h.done || h.cards.length !== 2 || h.doubled) return false;
+    return bank >= h.bet;
+  }
+
+  /* ---------- rendering ---------- */
+  function cardEl(card, faceDown) {
+    const d = document.createElement("div");
+    d.className = "card" + (faceDown ? " back" : "") + (!faceDown && card.red ? " red" : "");
+    if (!faceDown) {
+      d.innerHTML =
+        '<span class="corner">' + card.r + "</span>" +
+        '<span class="pip">' + card.g + "</span>" +
+        '<span class="corner bot">' + card.r + "</span>";
+    } else {
+      d.innerHTML = '<span class="corner">?</span><span class="pip">?</span><span class="corner bot">?</span>';
+    }
+    return d;
+  }
+
+  function renderDealer(showHole) {
+    el.dealerHand.replaceChildren(
+      ...dealer.map((c, i) => cardEl(c, !showHole && i === 1))
+    );
+    if (!showHole && dealer.length) {
+      el.dealerScore.textContent = value([dealer[0]]) + " +";
+      el.dealerScore.className = "score";
+    } else {
+      const dv = value(dealer);
+      el.dealerScore.textContent = dealer.length ? dv : "—";
+      el.dealerScore.className = "score" + (dv > 21 ? " bust" : "");
+    }
+  }
+
+  function renderPlayer() {
+    const boxes = hands.map((h, i) => {
+      const box = document.createElement("div");
+      box.className = "handbox"
+        + (inRound && i === active && !h.done ? " active" : "")
+        + (h.done ? " done" : "");
+
+      const meta = document.createElement("div");
+      meta.className = "hmeta";
+
+      const left = document.createElement("span");
+      left.className = "tag";
+      if (h.result) {
+        left.classList.add(h.result);
+        left.textContent = h.result === "win" ? "+" : h.result === "push" ? "=" : "−";
+      } else {
+        left.textContent = hands.length > 1 ? "Main " + (i + 1) : "";
+      }
+
+      const sc = document.createElement("span");
+      const v = value(h.cards);
+      sc.className = "score" + (v > 21 ? " bust" : isNatural(h) ? " blackjack" : "");
+      sc.textContent = h.cards.length ? (isNatural(h) ? "BJ" : v) : "—";
+
+      meta.append(left, sc);
+
+      const row = document.createElement("div");
+      row.className = "hand";
+      row.append(...h.cards.map(c => cardEl(c, false)));
+
+      box.append(meta, row);
+      return box;
+    });
+    el.playerArea.replaceChildren(...boxes);
+
+    // summary badge next to "Toi"
+    const cur = hands[active];
+    if (hands.length === 1 && cur) {
+      const v = value(cur.cards);
+      el.playerScore.textContent = cur.cards.length ? (isNatural(cur) ? "BJ" : v) : "—";
+      el.playerScore.className = "score" + (v > 21 ? " bust" : isNatural(cur) ? " blackjack" : "");
+    } else if (hands.length) {
+      const tot = hands.reduce((a, h) => a + h.bet, 0);
+      el.playerScore.textContent = hands.length + " mains · " + money(tot);
+      el.playerScore.className = "score";
+    } else {
+      el.playerScore.textContent = "—";
+      el.playerScore.className = "score";
+    }
+  }
+
+  function setStatus(text, kind) {
+    el.status.textContent = text;
+    el.status.className = "status" + (kind ? " " + kind : "");
+  }
+
+  function updateMoney() {
+    el.bank.textContent = money(bank);
+    el.bet.textContent = money(BET);
+    el.handNo.textContent = handNo;
+  }
+
+  function buttons() {
+    const idle = !inRound && !busy;
+    el.dealBtn.disabled = !idle;
+    el.hitBtn.disabled = !(inRound && !busy && hands[active] && !hands[active].done);
+    el.standBtn.disabled = el.hitBtn.disabled;
+    el.dblBtn.disabled = !canDouble();
+    el.splitBtn.disabled = !canSplit();
+  }
+
+  function refresh(showHole) {
+    renderDealer(showHole);
+    renderPlayer();
+    updateMoney();
+    buttons();
+  }
+
+  /* ---------- round flow ---------- */
+  function startRound() {
+    if (busy || inRound) return;
+    if (bank < BET) {
+      setStatus("Banque épuisée — clique sur « Réinitialiser ».", "lose");
+      return;
+    }
+    if (deck.length < 15) freshDeck();
+
+    inRound = true;
+    busy = true;
+    bank -= BET;
+
+    dealer = [draw(), draw()];
+    hands = [{ cards: [draw(), draw()], bet: BET, done: false, doubled: false, fromSplit: false, result: null }];
+    active = 0;
+    handNo++;
+    busy = false;
+
+    // natural blackjack on either side resolves at once
+    if (isNatural(hands[0]) || (dealer.length === 2 && value(dealer) === 21)) {
+      refresh(true);
+      settleAll();
+      return;
+    }
+
+    refresh(false);
+    setStatus("À toi de jouer.");
+  }
+
+  function advance() {
+    hands[active].done = true;
+    // find next hand still playable
+    const next = hands.findIndex(h => !h.done);
+    if (next === -1) {
+      settleAll();
+    } else {
+      active = next;
+      if (value(hands[active].cards) === 21) {
+        // 21 after a split / hit: hand is finished, move on
+        advance();
+        return;
+      }
+      refresh(false);
+      setStatus(hands.length > 1 ? "Main " + (active + 1) + " — à toi." : "À toi de jouer.");
+    }
+  }
+
+  function hit() {
+    if (!inRound || busy) return;
+    const h = hands[active];
+    if (!h || h.done) return;
+    h.cards.push(draw());
+    const v = value(h.cards);
+    if (v >= 21) {
+      if (v > 21) h.result = "lose";
+      advance();
+    } else {
+      refresh(false);
+      buttons();
+      setStatus(hands.length > 1 ? "Main " + (active + 1) + " — à toi." : "À toi de jouer.");
+    }
+  }
+
+  function stand() {
+    if (!inRound || busy) return;
+    advance();
+  }
+
+  function double() {
+    if (!canDouble()) return;
+    const h = hands[active];
+    bank -= h.bet;
+    h.bet *= 2;
+    h.doubled = true;
+    h.cards.push(draw());
+    const v = value(h.cards);
+    if (v > 21) h.result = "lose";
+    updateMoney();
+    advance();
+  }
+
+  function split() {
+    if (!canSplit()) return;
+    busy = true;
+    const h = hands[active];
+    bank -= h.bet;
+
+    const moved = h.cards.pop();
+    const aces = h.cards[0].r === "A" && moved.r === "A";
+
+    const first = { cards: [h.cards[0], draw()], bet: h.bet, done: false, doubled: false,
+                    fromSplit: true, result: null };
+    const second = { cards: [moved, draw()], bet: h.bet, done: false, doubled: false,
+                     fromSplit: true, result: null };
+
+    hands.splice(active, 1, first, second);
+
+    // split aces get one card each and are then closed
+    if (aces) {
+      first.done = true;
+      second.done = true;
+      refresh(false);
+      settleAll();
+      return;
+    }
+
+    // an automatic 21 on either split hand closes it
+    if (value(first.cards) === 21) {
+      first.done = true;
+      active = 1;
+    }
+    busy = false;
+
+    if (hands[active].done) {
+      const n = hands.findIndex(x => !x.done);
+      if (n === -1) { settleAll(); return; }
+      active = n;
+    }
+
+    refresh(false);
+    setStatus("Paire séparée — " + hands.length + " mains. Main " + (active + 1) + " à toi.");
+  }
+
+  function settleAll() {
+    inRound = false;
+    busy = true;
+    renderDealer(true);
+
+    const anyLive = hands.some(h => h.result !== "lose" && value(h.cards) <= 21);
+    let dv = value(dealer);
+
+    const resolve = () => {
+      let net = 0;
+      hands.forEach(h => {
+        const pv = value(h.cards);
+        const natural = isNatural(h);
+
+        if (h.result === "lose" || pv > 21) {
+          h.result = "lose";
+          net -= h.bet;
+        } else if (natural && dv !== 21) {
+          h.result = "win";
+          const win = h.bet * 1.5;
+          bank += h.bet + win;
+          net += win;
+        } else if (dv > 21) {
+          h.result = "win";
+          bank += h.bet * 2;
+          net += h.bet;
+        } else if (pv > dv) {
+          h.result = "win";
+          bank += h.bet * 2;
+          net += h.bet;
+        } else if (pv === dv) {
+          h.result = "push";
+          bank += h.bet;
+        } else {
+          h.result = "lose";
+          net -= h.bet;
+        }
+      });
+
+      const sign = net > 0 ? "+" : net < 0 ? "−" : "";
+      const kind = net > 0 ? "win" : net < 0 ? "lose" : "push";
+      const label = net === 0 ? "Égalité — mise remboursée."
+                  : (net > 0 ? "Tu gagnes " + money(net) + "." : "Tu perds " + money(-net) + ".");
+
+      if (hands.length === 1) {
+        const h = hands[0], pv = value(h.cards);
+        if (isNatural(h) && dv !== 21) setStatus("Blackjack ! Tu gagnes " + money(h.bet * 1.5) + ".", "win");
+        else if (dv === 21 && !isNatural(h)) setStatus("Le croupier a un blackjack. Perdu.", "lose");
+        else if (pv > 21) setStatus("Tu dépasses 21. Perdu.", "lose");
+        else if (dv > 21) setStatus("Le croupier dépasse 21. Tu gagnes " + money(h.bet) + ".", "win");
+        else if (pv > dv) setStatus("Tu gagnes " + money(h.bet) + " (" + pv + " contre " + dv + ").", "win");
+        else if (pv === dv) setStatus("Égalité — mise remboursée (" + pv + ").", "push");
+        else setStatus("Le croupier l'emporte (" + dv + " contre " + pv + ").", "lose");
+      } else {
+        setStatus(label + " Croupier : " + dv + ".", kind);
+      }
+
+      busy = false;
+      refresh(true);
+    };
+
+    // dealer draws to 17 (stands on all 17)
+    if (anyLive) {
+      const tick = () => {
+        dv = value(dealer);
+        if (dv < 17) {
+          dealer.push(draw());
+          renderDealer(true);
+          setTimeout(tick, 620);
+        } else {
+          resolve();
+        }
+      };
+      setTimeout(() => { renderDealer(true); setTimeout(tick, 300); }, 250);
+    } else {
+      // every hand already busted or lost — reveal and settle
+      setTimeout(resolve, 250);
+    }
+  }
+
+  function reset() {
+    if (busy) return;
+    bank = START_BANK;
+    handNo = 0;
+    inRound = false;
+    busy = false;
+    hands = [];
+    dealer = [];
+    active = 0;
+    freshDeck();
+    el.dealerHand.replaceChildren();
+    el.playerArea.replaceChildren();
+    el.dealerScore.textContent = "—";
+    el.dealerScore.className = "score";
+    el.playerScore.textContent = "—";
+    el.playerScore.className = "score";
+    setStatus("Clique sur « Distribuer » pour commencer.");
+    updateMoney();
+    buttons();
+  }
+
+  el.dealBtn.addEventListener("click", startRound);
+  el.hitBtn.addEventListener("click", hit);
+  el.standBtn.addEventListener("click", stand);
+  el.dblBtn.addEventListener("click", double);
+  el.splitBtn.addEventListener("click", split);
+  el.resetBtn.addEventListener("click", reset);
+
+  // keyboard shortcuts
+  document.addEventListener("keydown", e => {
+    if (e.key === "h" || e.key === "H") { if (!el.hitBtn.disabled) hit(); }
+    if (e.key === "s" || e.key === "S") { if (!el.standBtn.disabled) stand(); }
+    if (e.key === "d" || e.key === "D") { if (!el.dblBtn.disabled) double(); }
+    if (e.key === "p" || e.key === "P") { if (!el.splitBtn.disabled) split(); }
+    if (e.key === "n" || e.key === "N") startRound();
+  });
+
+  freshDeck();
+  updateMoney();
+  buttons();
+})();
+</script>
+</body>
+</html>

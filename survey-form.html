@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sondage Realistik</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 24px; }
+    main { max-width: 620px; margin: 0 auto; background: #1e293b; padding: 28px; border-radius: 12px; }
+    h1 { color: #22c55e; font-size: 1.6rem; margin-top: 0; }
+    p#description { color: #94a3b8; }
+    .field { margin-bottom: 16px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; font-size: .92rem; }
+    input, select, textarea { width: 100%; padding: 9px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; }
+    .row { display: flex; gap: 18px; align-items: center; }
+    .row label { display: inline; font-weight: 400; }
+    .row input { width: auto; }
+    button { background: #22c55e; color: #052e16; border: 0; padding: 11px 22px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="title">Sondage client Realistik</h1>
+    <p id="description">Dites-nous comment nous pouvons mieux vous servir.</p>
+
+    <form id="survey-form">
+      <div class="field">
+        <label id="name-label" for="name">Nom complet</label>
+        <input id="name" name="name" type="text" placeholder="Entrez votre nom" required>
+      </div>
+
+      <div class="field">
+        <label id="email-label" for="email">Courriel</label>
+        <input id="email" name="email" type="email" placeholder="vous@exemple.com" required>
+      </div>
+
+      <div class="field">
+        <label id="number-label" for="number">Age</label>
+        <input id="number" name="number" type="number" min="10" max="99" placeholder="Votre age" required>
+      </div>
+
+      <div class="field">
+        <label for="dropdown">Quel service vous interesse?</label>
+        <select id="dropdown" name="service">
+          <option value="web">Site web</option>
+          <option value="android">Application Android</option>
+          <option value="automation">Automatisation</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <p>Souhaitez-vous etre recontacte?</p>
+        <div class="row">
+          <input id="oui" type="radio" name="contact" value="oui" checked>
+          <label for="oui">Oui</label>
+          <input id="non" type="radio" name="contact" value="non">
+          <label for="non">Non</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <p>Ce qui vous interesse:</p>
+        <div class="row">
+          <input id="c1" type="checkbox" name="interets" value="design" checked>
+          <label for="c1">Design</label>
+          <input id="c2" type="checkbox" name="interets" value="seo">
+          <label for="c2">Referencement</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="comments">Commentaires</label>
+        <textarea id="comments" name="comments" rows="4" placeholder="Vos commentaires..."></textarea>
+      </div>
+
+      <button id="submit" type="submit">Envoyer</button>
+    </form>
+  </main>
+</body>
+</html>
