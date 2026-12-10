@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Documentation</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+  #navbar { position: fixed; left: 0; top: 0; width: 220px; height: 100%; background: #1e293b; overflow-y: auto; padding: 16px; box-sizing: border-box; }
+  #navbar header { font-weight: 700; color: #22c55e; margin-bottom: 12px; }
+  .nav-link { display: block; color: #94a3b8; text-decoration: none; padding: 5px 0; font-size: .9rem; }
+  .nav-link:hover { color: #22c55e; }
+  #main-doc { margin-left: 240px; padding: 24px; }
+  .main-section header { color: #22c55e; font-size: 1.2rem; margin-top: 24px; }
+  code { background: #0b1220; padding: 2px 5px; border-radius: 4px; color: #7dd3fc; }
+  @media (max-width: 700px) { #navbar { position: static; width: auto; height: auto; } #main-doc { margin-left: 0; } }
+</style>
+</head>
+<body>
+  <nav id="navbar">
+    <header>JavaScript Documentation</header>
+    <a class="nav-link" href="#Introduction">Introduction</a>
+    <a class="nav-link" href="#Variables">Variables</a>
+    <a class="nav-link" href="#Functions">Functions</a>
+    <a class="nav-link" href="#Arrays">Arrays</a>
+    <a class="nav-link" href="#Loops">Loops</a>
+  </nav>
+
+  <main id="main-doc">
+    <section class="main-section" id="Introduction">
+      <header>Introduction</header>
+      <p>JavaScript est un langage de programmation utilise principalement dans les navigateurs.</p>
+      <p>Il permet de rendre les pages web interactives et de manipuler le contenu du document.</p>
+      <code>let message = "bonjour";</code>
+      <ul><li>Langage interprete</li></ul>
+    </section>
+
+    <section class="main-section" id="Variables">
+      <header>Variables</header>
+      <p>Une variable est un conteneur nomme qui stocke une valeur.</p>
+      <p>On declare une variable avec let, const ou var.</p>
+      <code>const app = "demo";</code>
+      <ul><li>let pour une valeur modifiable</li></ul>
+    </section>
+
+    <section class="main-section" id="Functions">
+      <header>Functions</header>
+      <p>Une fonction regroupe du code reutilisable.</p>
+      <p>Elle peut recevoir des parametres et retourner une valeur.</p>
+      <code>function somme(a, b) { return a + b; }</code>
+      <ul><li>Les fonctions flèches sont une syntaxe courte</li></ul>
+    </section>
+
+    <section class="main-section" id="Arrays">
+      <header>Arrays</header>
+      <p>Un tableau stocke plusieurs valeurs dans un seul conteneur ordonne.</p>
+      <p>On accede a un element par son index qui commence a zero.</p>
+      <code>const liste = [1, 2, 3];</code>
+      <ul><li>La propriete length donne la taille</li></ul>
+    </section>
+
+    <section class="main-section" id="Loops">
+      <header>Loops</header>
+      <p>Une boucle repete un bloc de code plusieurs fois.</p>
+      <p>for, while et forEach sont les plus courantes.</p>
+      <code>for (let i = 0; i &lt; 3; i++) { }</code>
+      <ul><li>Attention aux boucles infinies</li></ul>
+    </section>
+  </main>
+</body>
+</html>

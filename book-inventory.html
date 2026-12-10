@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Inventory</title>
+<style>
+  body { background: #0f172a; color: #e2e8f0; font-family: system-ui, sans-serif; padding: 24px; }
+  h1 { color: #22c55e; }
+  table { border-collapse: collapse; width: 100%; max-width: 760px; }
+  th, td { border: 1px solid #334155; padding: 9px; text-align: left; }
+  th { background: #1e293b; }
+  span { display: inline-block; }
+  tr.read { background-image: linear-gradient(90deg, #052e16, #14532d); }
+  tr.to-read { background-image: linear-gradient(90deg, #1e293b, #334155); }
+  tr.in-progress { background-image: linear-gradient(90deg, #422006, #78350f); }
+  span.status { padding: 2px 8px; border-radius: 10px; font-size: .82rem; }
+  tr.read span.status { border: 1px solid #22c55e; background-image: linear-gradient(90deg, #166534, #22c55e); }
+  tr.to-read span.status { border: 1px solid #94a3b8; background-image: linear-gradient(90deg, #334155, #64748b); }
+  tr.in-progress span.status { border: 1px solid #f59e0b; background-image: linear-gradient(90deg, #92400e, #f59e0b); }
+  span.rate span { width: 12px; height: 12px; border: 1px solid #64748b; border-radius: 50%; margin-right: 3px; }
+  tr.read span.rate.one span:nth-child(-n+1) { background: #22c55e; }
+  tr.read span.rate.two span:nth-child(-n+2) { background: #22c55e; }
+  tr.read span.rate.three span:nth-child(-n+3) { background: #22c55e; }
+</style>
+</head>
+<body>
+  <h1>Book Inventory</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Category</th>
+        <th>Status</th>
+        <th>Rate</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="read">
+        <td>Clean Code</td>
+        <td>Robert C. Martin</td>
+        <td>Programming</td>
+        <td><span class="status">Read</span></td>
+        <td><span class="rate three"><span></span><span></span><span></span></span></td>
+      </tr>
+      <tr class="to-read">
+        <td>The Pragmatic Programmer</td>
+        <td>Andrew Hunt</td>
+        <td>Programming</td>
+        <td><span class="status">To Read</span></td>
+        <td><span class="rate"><span></span><span></span><span></span></span></td>
+      </tr>
+      <tr class="in-progress">
+        <td>Designing Data-Intensive Applications</td>
+        <td>Martin Kleppmann</td>
+        <td>Systems</td>
+        <td><span class="status">In Progress</span></td>
+        <td><span class="rate"><span></span><span></span><span></span></span></td>
+      </tr>
+      <tr class="read">
+        <td>Refactoring</td>
+        <td>Martin Fowler</td>
+        <td>Programming</td>
+        <td><span class="status">Read</span></td>
+        <td><span class="rate two"><span></span><span></span><span></span></span></td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

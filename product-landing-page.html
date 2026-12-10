@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Realistik Web Studio - Websites that work</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+  #header { position: fixed; top: 0; left: 0; width: 100%; background: #1e293b; display: flex; align-items: center; justify-content: space-between; padding: 10px 22px; z-index: 10; }
+  #header-img { height: 40px; width: auto; }
+  #nav-bar { display: flex; gap: 18px; }
+  .nav-link { color: #94a3b8; text-decoration: none; font-size: .92rem; }
+  .nav-link:hover { color: #22c55e; }
+  main { padding-top: 86px; max-width: 860px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+  section { padding: 34px 0; border-bottom: 1px solid #1e293b; }
+  h2 { color: #22c55e; }
+  #video { width: 100%; max-width: 620px; border-radius: 10px; }
+  #form { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  #email { flex: 1 1 260px; padding: 11px; border-radius: 6px; border: 1px solid #334155; background: #0b1220; color: #e2e8f0; }
+  #submit { padding: 11px 22px; border: 0; border-radius: 6px; background: #22c55e; color: #052e16; font-weight: 700; cursor: pointer; }
+  footer { text-align: center; color: #64748b; font-size: .85rem; padding: 22px; }
+  @media (max-width: 620px) {
+    #header { flex-direction: column; gap: 8px; }
+    #nav-bar { gap: 12px; }
+    main { padding-top: 120px; }
+  }
+</style>
+</head>
+<body>
+  <header id="header">
+    <img id="header-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/120px-React-icon.svg.png" alt="Realistik Web Studio logo">
+    <nav id="nav-bar">
+      <a class="nav-link" href="#services">Services</a>
+      <a class="nav-link" href="#demo">Demo</a>
+      <a class="nav-link" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="services">
+      <h2>Websites that work</h2>
+      <p>I build and fix fast, mobile-friendly websites for small businesses. Fixed scope, fixed price,
+      pay on delivery. Clean HTML/CSS, contact forms, analytics and speed optimization.</p>
+      <p>20+ years building for small business in Quebec. English or French.</p>
+    </section>
+
+    <section id="demo">
+      <h2>See it in action</h2>
+      <video id="video" controls poster="">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </section>
+
+    <section id="contact">
+      <h2>Get a quote</h2>
+      <p>Leave your email and I will send you a quote within one business day.</p>
+      <form id="form" action="https://www.freecodecamp.org/email-submit">
+        <input id="email" name="email" type="email" placeholder="Enter your email address" required>
+        <input id="submit" type="submit" value="Get a quote">
+      </form>
+    </section>
+  </main>
+
+  <footer>Realistik Web Studio - Quebec, Canada</footer>
+</body>
+</html>
