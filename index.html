@@ -469,7 +469,7 @@
         <h4>Un jeu de blackjack complet</h4>
         <p>Mélange Fisher-Yates, as flottant, séparation de paires jusqu'à 4 mains, doublement,
         croupier à 17, blackjack 3:2. JavaScript pur, aucune librairie, code lisible d'un clic droit.
-        <a href="playing-cards.html" style="color:var(--accent)">Jouer</a></p>
+        <a href="demos/playing-cards.html" style="color:var(--accent)">Jouer</a></p>
       </div>
       <div class="p yes">
         <div class="k">Vérifiable maintenant</div>
@@ -537,9 +537,19 @@
         <h3>Système distribué de recherche et de qualification de vulnérabilités</h3>
         <p>Plateforme complète qui va de la collecte à la soumission : <strong>19 collecteurs</strong>
         branchés sur les sources publiques (NVD, CISA KEV, ExploitDB, PacketStorm, MSRC, ZDI, OSV)
-        et sur onze plateformes de primes. Un validateur de portée note chaque cible sur 100 ;
+        et sur onze plateformes de primes — HackerOne, Bugcrowd, Intigriti, YesWeHack et
+        Immunefi en tête. Un validateur de portée note chaque cible sur 100 ;
         en dessous de 70, rien n'est proposé. Un modèle de langage <strong>local</strong> rédige le
         rapport, puis un second modèle le critique de façon adverse avant la version finale.</p>
+        <p>La sécurité du noyau est post-quantique, et ce n'est pas un slogan : signatures
+        <strong>Dilithium3</strong> au niveau 3 du NIST, empreinte d'intégrité en
+        <strong>HMAC-SHA3</strong> — structure en éponge, immunisée contre les attaques par
+        extension de longueur — et <strong>nonces anti-rejeu horodatés</strong> pour qu'une commande
+        interceptée ne puisse jamais être rejouée. L'exécution passe par un
+        <strong>consensus byzantin à deux Guardians</strong> : chacun garde sa clé Ed25519 dans son
+        matériel, vérifie l'empreinte du code contre une liste blanche, puis signe. Si un seul des
+        deux refuse, rien ne s'exécute. Et le <strong>killswitch est souverain</strong> : toute
+        altération du noyau le déclenche, ciblé sur l'instance compromise, pas sur le parc.</p>
         <p>Ce qui compte pour un client, c'est le garde-fou : <strong>le système n'envoie rien par
         défaut</strong>. Dix vérifications automatiques précèdent chaque rapport, une revue humaine
         tranche, les soumissions sont plafonnées à cinq par jour, et un verrou d'arrêt peut geler
@@ -547,9 +557,12 @@
         25 $ par mois — parce qu'un agent autonome qui peut dépenser sans plafond est un agent
         qu'on ne laisse pas tourner.</p>
         <p style="color:var(--dim);font-size:.9em;margin-top:10px">
-        154 modules Python · 87 points d'entrée · 3 nœuds (un ordinateur orchestre deux téléphones
-        Android) · messages signés HMAC-SHA3-256 · journal d'audit chaîné. Aucune donnée n'est
-        envoyée à un service tiers par défaut.</p>
+        <strong>GENESIS-X</strong>, cinquième génération (V5X) · 154 modules Python ·
+        87 points d'entrée · 3 nœuds (ordinateur orchestrateur plus deux téléphones sous Termux :
+        <em>ANCHOR</em> sur Galaxy S21 FE, <em>GUARDIAN</em> sur Pixel 8a, reliés en WebSocket
+        FastAPI et par Tailscale) · messages signés HMAC-SHA3-256 et signatures Ed25519 vérifiées ·
+        journal d'audit chaîné. <strong>Offline-first</strong> : aucune donnée ne part vers un
+        service tiers par défaut.</p>
         <div class="soon">// outil interne — méthode et architecture détaillées sur demande</div>
       </div>
 
@@ -557,8 +570,9 @@
         <div class="top"><span class="tag sec">Swarm · Rust · Kotlin · Python</span><span class="num">03</span></div>
         <h3>Human-like — un swarm de quatre agents, réparti sur trois machines</h3>
         <p>Le moteur ne tourne pas sur un serveur : il vit sur <strong>trois appareils qui se
-        parlent</strong>. Un ordinateur orchestre, deux téléphones Android exécutent — et quand
-        l'ordinateur s'éteint, les téléphones continuent de collecter seuls. Chacun fait tourner
+        parlent</strong>. Un ordinateur orchestre, deux téléphones Android exécutent —
+        <em>ANCHOR</em> sur un Galaxy S21 FE, <em>GUARDIAN</em> sur un Pixel 8a, tous deux sous
+        Termux — et quand l'ordinateur s'éteint, les téléphones continuent de collecter seuls. Chacun fait tourner
         son propre modèle et un serveur de nœud sur le port 8002, sur le réseau local ou par VPN
         privé, chaque message signé en HMAC.</p>
         <p>La décision ne vient jamais d'un seul modèle. Quatre agents se challengent sur la même
@@ -601,7 +615,11 @@
         <p style="color:var(--dim);font-size:.9em;margin-top:10px">
         995 639 vecteurs · 6 domaines · 4 096 dimensions · index binaire IVF ·
         stockage en lecture seule pour éviter toute corruption.</p>
-        <div class="soon">// privé par conception — aucune donnée vers un tiers</div>
+                <p style="color:var(--dim);font-size:.9em;margin-top:10px">
+        Deux générations d'index cohabitent : <strong>HNSW + SQ8</strong> à 768 dimensions pour
+        les recherches rapides, et <strong>4 096 dimensions</strong> pour la précision — chaque
+        changement d'index est mesuré avant d'être adopté.</p>
+<div class="soon">// privé par conception — aucune donnée vers un tiers</div>
       </div>
 
       <div class="card rv" data-c="sec">
@@ -703,11 +721,11 @@
       <strong style="color:var(--text)">Exercices de certification.</strong>
       J'ai aussi cinq pages HTML/CSS écrites sans framework, faites comme exercices de
       certification freeCodeCamp. Je les garde en ligne parce qu'elles montrent le code nu :
-      <a href="tribute-page.html" style="color:var(--accent)">hommage</a>,
-      <a href="survey-form.html" style="color:var(--accent)">formulaire</a>,
-      <a href="technical-documentation.html" style="color:var(--accent)">documentation</a>,
-      <a href="product-landing-page.html" style="color:var(--accent)">page produit</a>,
-      <a href="book-inventory.html" style="color:var(--accent)">inventaire</a>.
+      <a href="demos/tribute-page.html" style="color:var(--accent)">hommage</a>,
+      <a href="demos/survey-form.html" style="color:var(--accent)">formulaire</a>,
+      <a href="demos/technical-documentation.html" style="color:var(--accent)">documentation</a>,
+      <a href="demos/product-landing-page.html" style="color:var(--accent)">page produit</a>,
+      <a href="demos/book-inventory.html" style="color:var(--accent)">inventaire</a>.
     </p>
   </section>
 
