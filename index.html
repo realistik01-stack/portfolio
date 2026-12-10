@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Martin Poirier — Développeur web, Android et IA</title>
+<meta name="description" content="Sites web, applications Android et systèmes d'IA pour petites entreprises. Agents autonomes, automatisation, entraînement de modèles. 23 ans d'expérience. Québec.">
+<meta name="theme-color" content="#05070d">
+<meta name="author" content="Martin Poirier">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://martin-poirier-dev.surge.sh/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='30' font-weight='800' fill='%233ddc84' text-anchor='middle'%3EMP%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='30' font-weight='800' fill='%233ddc84' text-anchor='middle'%3EMP%3C/text%3E%3C/svg%3E">
+
+<!-- Open Graph / partage social -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:site_name" content="Martin Poirier">
+<meta property="og:title" content="Martin Poirier — Développeur web, Android et IA">
+<meta property="og:description" content="Sites web, applications Android et systèmes d'IA pour petites entreprises. Prix fixe, paiement à la livraison. Québec.">
+<meta property="og:url" content="https://martin-poirier-dev.surge.sh/">
+<meta property="og:image" content="https://martin-poirier-dev.surge.sh/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Martin Poirier — Développeur web, Android et IA">
+<meta name="twitter:description" content="Sites web, applications Android et systèmes d'IA pour petites entreprises. Prix fixe.">
+<meta name="twitter:image" content="https://martin-poirier-dev.surge.sh/og.png">
+
+<!-- Données structurées -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Martin Poirier — Realistik",
+  "description": "Développement de sites web, applications Android, automatisation et systèmes d'intelligence artificielle pour petites entreprises au Québec.",
+  "url": "https://martin-poirier-dev.surge.sh/",
+  "image": "https://martin-poirier-dev.surge.sh/og.png",
+  "telephone": "+1-438-866-6942",
+  "email": "realistik01@gmail.com",
+  "priceRange": "75 $ - 1200 $",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Bedford",
+    "addressRegion": "QC",
+    "addressCountry": "CA"
+  },
+  "areaServed": [
+    {"@type": "AdministrativeArea", "name": "Québec"},
+    {"@type": "AdministrativeArea", "name": "Canada"}
+  ],
+  "availableLanguage": ["fr", "en", "es"],
+  "knowsAbout": ["Développement web", "Applications Android", "Automatisation", "Agents IA", "Référencement local"],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Services",
+    "itemListElement": [
+      {"@type": "Offer", "name": "Correctif mobile", "price": "250", "priceCurrency": "CAD"},
+      {"@type": "Offer", "name": "Correctif SEO de base", "price": "350", "priceCurrency": "CAD"},
+      {"@type": "Offer", "name": "Site vitrine", "price": "900", "priceCurrency": "CAD"},
+      {"@type": "Offer", "name": "Application Android", "price": "1200", "priceCurrency": "CAD"},
+      {"@type": "Offer", "name": "Automatisation d'une tâche", "price": "900", "priceCurrency": "CAD"}
+    ]
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #05070d; --bg2: #090d17; --panel: rgba(255,255,255,.035); --panel-h: rgba(255,255,255,.06);
+    --line: rgba(255,255,255,.08); --line-h: rgba(255,255,255,.18);
+    --text: #eef2f8; --muted: #8b97ad; --dim: #7c8798;
+    --accent: #3ddc84; --accent2: #38bdf8; --accent3: #a78bfa;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6;
+         -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  ::selection { background: var(--accent); color: #031a0d; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
+
+  /* Background */
+  .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .bg::before { content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px; opacity: .45;
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%); }
+  .glow { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .5; }
+  .glow.a { width: 520px; height: 520px; background: #0e8a4f; top: -180px; left: -120px; animation: drift 18s ease-in-out infinite alternate; }
+  .glow.b { width: 480px; height: 480px; background: #1d5fbf; top: 60px; right: -160px; animation: drift 22s ease-in-out infinite alternate-reverse; }
+  .glow.c { width: 380px; height: 380px; background: #5b3fc4; top: 520px; left: 40%; opacity: .28; animation: drift 26s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translate(60px, 40px) scale(1.12); } }
+
+  /* Nav */
+  header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(16px) saturate(140%);
+           -webkit-backdrop-filter: blur(16px) saturate(140%); background: rgba(5,7,13,.65); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+  .brand { font-weight: 800; letter-spacing: -.4px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-family: var(--mono);
+          font-size: .78rem; font-weight: 700; color: #031a0d; background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+  nav { display: flex; align-items: center; gap: 4px; }
+  nav a { color: var(--muted); text-decoration: none; font-size: .9rem; padding: 8px 14px; border-radius: 8px; transition: .2s; }
+  nav a:hover { color: var(--text); background: var(--panel-h); }
+  nav a.btn-nav { color: #031a0d; background: var(--accent); font-weight: 700; margin-left: 8px; }
+  nav a.btn-nav:hover { background: #5ff0a0; }
+
+  /* Hero */
+  .hero { padding: 96px 0 40px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+  .status { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: .78rem; color: var(--muted);
+            border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 7px 14px; margin-bottom: 26px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(61,220,132,.6); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(61,220,132,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,132,0); } }
+  h1 { font-size: clamp(2.5rem, 6vw, 4.6rem); line-height: 1.02; letter-spacing: -2.5px; margin: 0 0 24px; font-weight: 800; }
+  .grad { background: linear-gradient(100deg, var(--accent) 0%, var(--accent2) 55%, var(--accent3) 100%);
+          -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--muted); font-size: 1.12rem; max-width: 600px; margin: 0 0 34px; }
+  .lead b { color: var(--text); font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .cta { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; border-radius: 12px; font-weight: 700;
+         text-decoration: none; transition: .2s; font-size: .98rem; }
+  .cta.primary { background: linear-gradient(135deg, var(--accent), #2bc4a0); color: #031a0d; box-shadow: 0 8px 32px -8px rgba(61,220,132,.55); }
+  .cta.primary:hover { transform: translateY(-2px); box-shadow: 0 14px 40px -8px rgba(61,220,132,.7); }
+  .cta.ghost { border: 1px solid var(--line-h); background: var(--panel); }
+  .cta.ghost:hover { background: var(--panel-h); border-color: rgba(255,255,255,.3); }
+
+  /* Terminal panel */
+  .term { border: 1px solid var(--line-h); border-radius: 16px; background: rgba(9,13,23,.85); overflow: hidden;
+          box-shadow: 0 30px 80px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(61,220,132,.05), 0 0 80px -30px rgba(56,189,248,.35);
+          font-family: var(--mono); font-size: .8rem; }
+  .term-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.02); }
+  .term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #2a3347; }
+  .term-bar i:nth-child(1){background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+  .term-bar span { margin-left: 10px; color: var(--dim); font-size: .74rem; }
+  .term-body { padding: 18px 18px 20px; line-height: 1.85; }
+  .term-body { overflow-x: auto; }
+  .term-body .c { color: var(--dim); } .term-body .k { color: var(--accent3); } .term-body .s { color: var(--accent); }
+  .term-body .n { color: var(--accent2); } .term-body .p { color: var(--muted); }
+  .caret { display: inline-block; width: 8px; height: 15px; background: var(--accent); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 18px;
+           background: var(--panel); margin: 56px 0 0; overflow: hidden; }
+  .stat { padding: 26px 28px; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: 0; }
+  .stat b { display: block; font-size: 2.3rem; letter-spacing: -1.5px; line-height: 1.1; font-weight: 800; }
+  .stat span { color: var(--muted); font-size: .86rem; }
+
+  /* Sections */
+  section { padding: 108px 0 0; }
+  .eyebrow { font-family: var(--mono); font-size: .78rem; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--accent); }
+  h2 { font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -1.5px; line-height: 1.08; margin: 0 0 14px; font-weight: 800; }
+  .sub { color: var(--muted); font-size: 1.05rem; max-width: 620px; margin: 0 0 44px; }
+
+  /* Bento */
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .card { position: relative; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); padding: 28px;
+          transition: border-color .25s, background .25s, transform .25s; overflow: hidden; }
+  .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity .3s; pointer-events: none;
+          background: radial-gradient(420px circle at var(--mx,50%) var(--my,0%), rgba(61,220,132,.10), transparent 60%); }
+  .card:hover { border-color: var(--line-h); background: var(--panel-h); transform: translateY(-3px); }
+  .card:hover::after { opacity: 1; }
+  .card h3 { margin: 0 0 10px; font-size: 1.2rem; letter-spacing: -.4px; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .ico { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; margin-bottom: 22px;
+         background: linear-gradient(135deg, rgba(61,220,132,.16), rgba(56,189,248,.12)); border: 1px solid rgba(61,220,132,.25); }
+  .ico svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .s2 { grid-column: span 2; } .s3 { grid-column: span 3; } .s4 { grid-column: span 4; }
+  .ai-card { border-color: rgba(167,139,250,.28); background: linear-gradient(160deg, rgba(167,139,250,.10), rgba(56,189,248,.04) 60%, var(--panel)); }
+  .ai-card .ico { background: linear-gradient(135deg, rgba(167,139,250,.22), rgba(56,189,248,.14)); border-color: rgba(167,139,250,.4); }
+  .ai-card .ico svg { stroke: var(--accent3); }
+  .tag { display: inline-block; font-family: var(--mono); font-size: .7rem; letter-spacing: .5px; padding: 4px 10px; border-radius: 999px;
+         border: 1px solid rgba(61,220,132,.35); color: var(--accent); background: rgba(61,220,132,.07); }
+  .tag.ai { border-color: rgba(167,139,250,.4); color: var(--accent3); background: rgba(167,139,250,.08); }
+  .tag.and { border-color: rgba(56,189,248,.4); color: var(--accent2); background: rgba(56,189,248,.08); }
+  .tag.js { border-color: rgba(250,204,21,.4); color: #facc15; background: rgba(250,204,21,.07); }
+  .price .tx { display:inline-block; font-size:.42em; font-style:normal; font-weight:600;
+    color: var(--dim); letter-spacing:.04em; margin-left:.35em; vertical-align:middle;
+    transform: translateY(-.15em); }
+  footer .foot-line { display:flex; flex-wrap:wrap; gap:10px 22px;
+    justify-content:space-between; align-items:center; }
+  footer .foot-tax { display:flex; flex-wrap:wrap; gap:8px 22px; align-items:center;
+    margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,.07);
+    font-family: ui-monospace, Menlo, monospace; font-size:.74rem; color:var(--dim);
+    letter-spacing:.03em; }
+  footer .foot-tax b { color:var(--accent); font-weight:700; letter-spacing:.06em; }
+  footer .foot-note { flex-basis:100%; font-family:inherit; font-size:.72rem;
+    line-height:1.5; opacity:.8; }
+  .tag.sec { border-color: rgba(251,113,133,.4); color: #fb7185; background: rgba(251,113,133,.08); }
+  .tag.ops { border-color: rgba(45,212,191,.4); color: #2dd4bf; background: rgba(45,212,191,.08); }
+
+  /* Work */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 28px; }
+  .filters button { font: inherit; font-size: .86rem; color: var(--muted); background: var(--panel); border: 1px solid var(--line);
+         border-radius: 999px; padding: 8px 18px; cursor: pointer; transition: .2s; }
+  .filters button:hover { color: var(--text); border-color: var(--line-h); }
+  .filters button.on { background: var(--accent); color: #031a0d; border-color: var(--accent); font-weight: 700; }
+  .work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .work .card { display: flex; flex-direction: column; padding: 24px; min-height: 230px; }
+  .work .card.hide { display: none; }
+  .work .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+  .num { font-family: var(--mono); font-size: .78rem; color: var(--dim); }
+  .work h3 { font-size: 1.1rem; }
+  .work .card a.go { margin-top: auto; padding-top: 18px; color: var(--accent); text-decoration: none; font-weight: 600; font-size: .9rem; display: inline-flex; align-items: center; gap: 6px; }
+  .work .card a.go span { transition: transform .2s; }
+  .work .card a.go:hover span { transform: translateX(5px); }
+  .work .feat { grid-column: 1 / -1; background: linear-gradient(135deg, rgba(250,204,21,.07), var(--panel) 55%); border-color: rgba(250,204,21,.2); }
+  .work .wide { grid-column: 1 / -1; }
+  .work .feat p, .work .wide p { max-width: 78ch; }
+  .soon { margin-top: auto; padding-top: 18px; font-family: var(--mono); font-size: .76rem; color: var(--dim); }
+
+  /* Process */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); overflow: hidden; }
+  .step { padding: 28px; border-right: 1px solid var(--line); }
+  .step:last-child { border-right: 0; }
+  .step .n { font-family: var(--mono); color: var(--accent); font-size: .8rem; }
+  .step h3 { margin: 10px 0 8px; font-size: 1.08rem; }
+  .step p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+  /* Pricing */
+  .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .plan { display: flex; flex-direction: column; }
+  .plan .price { font-size: 2.5rem; font-weight: 800; letter-spacing: -2px; margin: 4px 0 14px; line-height: 1.1; }
+  .plan .price small { font-size: .95rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .plan .delay { margin-top: auto; padding-top: 20px; font-family: var(--mono); font-size: .76rem; color: var(--accent);
+         display: flex; align-items: center; gap: 8px; }
+  .plan.pop { border-color: rgba(61,220,132,.45); background: linear-gradient(170deg, rgba(61,220,132,.10), var(--panel) 60%);
+              box-shadow: 0 0 60px -25px rgba(61,220,132,.5); }
+  .badge { position: absolute; top: 18px; right: 18px; }
+  .note { margin-top: 26px; border: 1px dashed var(--line-h); border-radius: 16px; padding: 18px 24px; color: var(--muted); font-size: .94rem;
+          display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; justify-content: space-between; background: var(--panel); }
+  .note b { color: var(--text); }
+  .note a { color: var(--accent); font-weight: 600; }
+
+  /* Skills */
+  .skillgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .skillgrid h3 { font-family: var(--mono); font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); margin: 0 0 18px; font-weight: 500; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { font-size: .84rem; padding: 6px 13px; border-radius: 9px; background: rgba(255,255,255,.04); border: 1px solid var(--line); color: #c4cde0; transition: .2s; }
+  .pill:hover { border-color: rgba(61,220,132,.5); color: var(--accent); }
+
+  /* Contact */
+  .contact { border: 1px solid var(--line-h); border-radius: 28px; padding: 64px 48px; text-align: center; position: relative; overflow: hidden;
+             background: radial-gradient(ellipse at 50% 0%, rgba(61,220,132,.16), transparent 60%), radial-gradient(ellipse at 100% 100%, rgba(56,189,248,.12), transparent 55%), var(--bg2); }
+  .contact h2 { font-size: clamp(2rem, 5vw, 3.4rem); }
+  .contact .sub { margin: 0 auto 32px; }
+  .infos { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
+  .info { border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 12px 20px; font-size: .94rem; text-decoration: none; transition: .2s; }
+  a.info:hover { border-color: rgba(61,220,132,.5); color: var(--accent); }
+  .info small { display: block; font-family: var(--mono); font-size: .68rem; color: var(--dim); letter-spacing: 1px; text-transform: uppercase; }
+
+  footer { margin-top: 72px; border-top: 1px solid var(--line); padding: 30px 0 44px; color: var(--dim); font-size: .86rem;
+           display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+  /* Reveal */
+  .rv { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .rv.in { opacity: 1; transform: none; }
+
+  /* FAQ */
+  .faq { display: grid; gap: 12px; margin-top: 34px; max-width: 880px; }
+  .faq details { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 0; }
+  .faq details[open] { border-color: var(--line-h); background: var(--panel-h); }
+  .faq summary { cursor: pointer; padding: 18px 22px; font-weight: 700; font-size: 1rem;
+                 list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--accent); font-size: 1.35rem; font-weight: 400; line-height: 1; flex: 0 0 auto; }
+  .faq details[open] summary::after { content: "−"; }
+  .faq .a { padding: 0 22px 20px; color: var(--muted); font-size: .95rem; line-height: 1.65; }
+  .faq .a b { color: var(--text); }
+
+  /* À propos */
+  .about { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start; margin-top: 30px; }
+  .about .face { width: 220px; height: 220px; border-radius: 22px; border: 1px solid var(--line);
+                 background: linear-gradient(135deg, rgba(61,220,132,.16), rgba(56,189,248,.10));
+                 display: grid; place-items: center; font-family: var(--mono); font-size: 2.6rem;
+                 font-weight: 800; color: var(--accent); position: relative; overflow: hidden; }
+  .about .face img { width: 100%; height: 100%; object-fit: cover; }
+  .about .txt p { color: var(--muted); font-size: 1rem; line-height: 1.75; margin: 0 0 16px; }
+  .about .txt p strong { color: var(--text); }
+  .about .txt .last { color: var(--dim); font-size: .9rem; }
+  @media (max-width: 980px) { .about { grid-template-columns: 1fr; gap: 24px; } .about .face { width: 130px; height: 130px; font-size: 1.6rem; } }
+  /* Preuves */
+  .proof { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 28px; }
+  .proof .p { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .proof .p h4 { margin: 0 0 6px; font-size: .95rem; }
+  .proof .p p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+  .proof .p.yes { border-color: rgba(61,220,132,.35); }
+  .proof .p.no { border-color: rgba(255,255,255,.06); opacity: .8; }
+  .proof .p .k { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .proof .p.no .k { color: var(--dim); }
+  @media (max-width: 620px) { .proof { grid-template-columns: 1fr; } }
+
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: 1fr; padding-top: 64px; gap: 40px; }
+    .bento { grid-template-columns: repeat(2, 1fr); } .s2, .s3, .s4 { grid-column: span 1; } .bento .ai-card { grid-column: span 2; }
+    .work, .pricing, .skillgrid { grid-template-columns: repeat(2, 1fr); } .work .feat, .work .wide { grid-column: 1 / -1; }
+    .stats { grid-template-columns: repeat(2, 1fr); } .stat:nth-child(2) { border-right: 0; } .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .steps { grid-template-columns: repeat(2, 1fr); } .step:nth-child(2) { border-right: 0; } .step:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    nav { gap: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+          scrollbar-width: none; max-width: 100%; padding-bottom: 2px; }
+    nav::-webkit-scrollbar { display: none; }
+    nav a { font-size: .84rem; white-space: nowrap; flex: 0 0 auto; }
+    header .wrap { gap: 10px; }
+    .brand { white-space: nowrap; font-size: .95rem; gap: 8px; flex: 0 0 auto; }
+    nav .btn-nav { order: -1; position: sticky; right: 0; }
+    .logo { width: 26px; height: 26px; font-size: .62rem; }
+  }
+  @media (max-width: 620px) {
+    .glow { filter: blur(60px); opacity: .32; }
+    .brand span:not(.logo) { display: inline; }
+    .wrap { padding: 0 18px; } section { padding-top: 80px; }
+    .bento, .work, .pricing, .skillgrid, .steps { grid-template-columns: 1fr; }
+    .bento .ai-card, .work .feat { grid-column: span 1; }
+    .step { border-right: 0 !important; border-bottom: 1px solid var(--line); } .step:last-child { border-bottom: 0; }
+    .contact { padding: 44px 22px; border-radius: 22px; }
+    .stat { padding: 20px; } .stat b { font-size: 1.8rem; }
+    h1 { letter-spacing: -1.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; } .rv { opacity: 1; transform: none; } html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="bg"><div class="glow a"></div><div class="glow b"></div><div class="glow c"></div></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="logo">MP</span>Martin Poirier</a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#apropos">À propos</a>
+      <a href="#work">Travaux</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#skills">Compétences</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn-nav" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <div class="hero">
+    <div>
+      <div class="status"><span class="dot"></span>Disponible · Réponse rapide · Québec</div>
+      <h1>Je construis des <span class="grad">systèmes</span> qui travaillent pour vous.</h1>
+      <p class="lead">Sites web, applications Android, automatisation et <b>systèmes d'intelligence artificielle</b> pour petites entreprises. Agents autonomes, entraînement de modèles, compétences pour agents. <b>23 ans d'expérience</b>, prix fixe, livré à temps. Français, anglais, espagnol.</p>
+      <div class="actions">
+        <a class="cta primary" href="mailto:realistik01@gmail.com?subject=Soumission%20%E2%80%94%20site%20web%20ou%20automatisation&body=Bonjour%20Martin%2C%0A%0AMon%20projet%20%3A%0AEntreprise%20%3A%20%0ASite%20actuel%20%28s%27il%20y%20en%20a%20un%29%20%3A%20%0ACe%20que%20je%20veux%20accomplir%20%3A%20%0AD%C3%A9lai%20souhait%C3%A9%20%3A%20%0ABudget%20approximatif%20%3A%20%0A%0AMerci%21">Demander une soumission →</a>
+        <a class="cta ghost" href="#work">Voir mes travaux</a>
+      </div>
+    </div>
+
+    <div class="term" aria-hidden="true">
+      <div class="term-bar"><i></i><i></i><i></i><span>martin@poirier ~ projet</span></div>
+      <div class="term-body">
+        <div><span class="c"># de l'idée à la livraison</span></div>
+        <div><span class="k">const</span> <span class="n">martin</span> <span class="p">=</span> {</div>
+        <div>&nbsp;&nbsp;web: <span class="s">"rapide, responsive"</span>,</div>
+        <div>&nbsp;&nbsp;android: <span class="s">"Kotlin · Java · Capacitor"</span>,</div>
+        <div>&nbsp;&nbsp;ia: <span class="s">"agents · modèles · MCP"</span>,</div>
+        <div>&nbsp;&nbsp;auto: <span class="s">"Python · Node · API"</span>,</div>
+        <div>&nbsp;&nbsp;prix: <span class="s">"fixe"</span>,</div>
+        <div>&nbsp;&nbsp;paiement: <span class="s">"30% / solde"</span></div>
+        <div>};</div>
+        <div>&nbsp;</div>
+        <div><span class="p">$</span> <span class="n">martin</span>.livrer(<span class="s">"votre projet"</span>)<span class="caret"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats rv">
+    <div class="stat"><b class="grad">23</b><span>ans d'expérience</span></div>
+    <div class="stat"><b>3</b><span>langages principaux · Python, JS, Kotlin</span></div>
+    <div class="stat"><b>11</b><span>projets en ligne, dont un jeu jouable</span></div>
+    <div class="stat"><b>3</b><span>langues parlées : FR · EN · ES</span></div>
+  </div>
+
+  <section id="services">
+    <div class="eyebrow">Services</div>
+    <h2>Ce que je fais.</h2>
+    <p class="sub">Prix fixe. Portée fixe. 30 % à la commande, le solde à la livraison.</p>
+    <div class="bento">
+      <div class="card s4 rv">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+        <h3>Sites web</h3>
+        <p>Site vitrine, page d'atterrissage, refonte ou réparation. HTML, CSS, JavaScript, PHP, WordPress, Drupal, Joomla. Responsive, rapide, facile à modifier.</p>
+      </div>
+      <div class="card s2 rv">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+        <h3>Applications Android</h3>
+        <p>Natif Kotlin ou Java, ou hybride avec Capacitor. Prête pour le Play Store, avec base de données et notifications.</p>
+      </div>
+      <div class="card s2 rv">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 17h16M14 7l3-3 3 3-3 3zM8 12h12"/></svg></div>
+        <h3>Automatisation</h3>
+        <p>Scripts Python et Node, intégration d'API, synchronisation entre vos outils, rapports et soumissions générés automatiquement.</p>
+      </div>
+      <div class="card s2 ai-card rv">
+        <span class="tag ai" style="margin-bottom:16px">IA</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div>
+        <h3>Systèmes d'intelligence artificielle</h3>
+        <p>Agents autonomes, entraînement et évaluation de modèles (annotation, RLHF, données de qualité), planification de projets IA, pipelines de contenu. Des outils qui travaillent pendant que vous dormez.</p>
+      </div>
+      <div class="card s2 ai-card rv">
+        <span class="tag ai" style="margin-bottom:16px">IA</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 5.6L20 9l-4.2 3.9L17 19l-5-3-5 3 1.2-6.1L4 9l5.6-1.4z"/></svg></div>
+        <h3>Compétences pour agents</h3>
+        <p>J'empaquette, documente et vends des « skills » pour agents (Claude, GPT, MCP). Livrées avec prompts, tests et code, prêtes à déployer sous votre marque.</p>
+        <a href="prompts.html" style="margin-top:14px;display:inline-block;color:var(--accent);font-weight:600;font-size:.9rem;text-decoration:none">Voir le pack de prompts →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="apropos">
+    <div class="eyebrow">À propos</div>
+    <h2>Qui vous répond.</h2>
+    <div class="about">
+      <div class="face" aria-label="Monogramme MP">
+        <svg viewBox="0 0 220 220" width="100%" height="100%" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3ddc84" stop-opacity=".30"/>
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity=".14"/>
+            </linearGradient>
+          </defs>
+          <rect width="220" height="220" rx="22" fill="url(#mg)"/>
+          <text x="110" y="142" text-anchor="middle" font-family="ui-monospace,Menlo,monospace"
+                font-size="82" font-weight="800" fill="#3ddc84">MP</text>
+        </svg>
+      </div>
+      <div class="txt">
+        <p>Je suis <strong>Martin Poirier</strong>. J'habite Bedford, en Estrie, et je travaille
+        seul : pas d'agence, pas de sous-traitance, pas de chargé de projet entre nous. Vous parlez
+        directement à la personne qui écrit le code.</p>
+        <p><strong>Depuis quand.</strong> Je touche à l'informatique depuis 1998. J'ai exploité
+        <strong>Realistik Communication</strong>, mon entreprise, de 2003 jusqu'à la pandémie.
+        Après une pause, j'ai relancé l'activité en 2026, avec la même exigence qu'en 2003 :
+        web, Android et systèmes d'intelligence artificielle pour les petites entreprises.
+        Les onze projets de la section Travaux ont tous été écrits ou repris depuis cette reprise.</p>
+        <p><strong>Pourquoi le prix fixe.</strong> Parce que la facturation à l'heure punit le
+        client pour ma courbe d'apprentissage. Si je suis lent, c'est mon problème, pas le vôtre.
+        Le prix se décide avant de commencer et il ne bouge plus.</p>
+        <p><strong>Pourquoi deux révisions incluses.</strong> Parce qu'un premier jet n'est jamais
+        juste, et que facturer le deuxième essai revient à punir le client d'avoir des yeux.</p>
+        <p><strong>Ce que je ne prends pas.</strong> Les sites de jeu d'argent, la crypto
+        spéculative, le référencement par contenu généré en masse. Ce n'est pas de la morale :
+        ces contrats finissent toujours par revenir comme un problème.</p>
+        <p><strong>Pas de photo de moi.</strong> Je ne mets pas mon visage en ligne — c'est un
+        choix, pas un oubli. Si vous voulez savoir à qui vous parlez, appelez : 438-866-6942.</p>
+        <p class="last">Je réponds moi-même, en français, en anglais ou en espagnol.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="preuves">
+    <div class="eyebrow">Vérifiable</div>
+    <h2>Ce que vous pouvez vérifier vous-même, ici, maintenant.</h2>
+    <p class="sub">Pas des captures d'écran : du code qui s'exécute dans votre navigateur, et des
+    chiffres qui viennent de la machine.</p>
+    <div class="proof">
+      <div class="p yes">
+        <div class="k">Vérifiable maintenant</div>
+        <h4>Un jeu de blackjack complet</h4>
+        <p>Mélange Fisher-Yates, as flottant, séparation de paires jusqu'à 4 mains, doublement,
+        croupier à 17, blackjack 3:2. JavaScript pur, aucune librairie, code lisible d'un clic droit.
+        <a href="playing-cards.html" style="color:var(--accent)">Jouer</a></p>
+      </div>
+      <div class="p yes">
+        <div class="k">Vérifiable maintenant</div>
+        <h4>Six pages écrites à la main</h4>
+        <p>HTML et CSS sans framework, dont cinq exercices de certification. Elles montrent le code
+        nu. <a href="#work" style="color:var(--accent)">Voir</a></p>
+      </div>
+      <div class="p yes">
+        <div class="k">Vérifiable maintenant</div>
+        <h4>Un audit que vous pouvez refaire</h4>
+        <p>Les cinq vérifications que je propose, avec les commandes pour les reproduire vous-même.
+        <a href="audit-gratuit.html" style="color:var(--accent)">La méthode</a></p>
+      </div>
+      <div class="p yes">
+        <div class="k">Vérifiable maintenant</div>
+        <h4>Une application que vous installez ce soir</h4>
+        <p>Apprends avec Sofia, 83,4 Mo, signée, alignée sur le programme du Québec : le fichier
+        est public, vous le téléchargez et vous l'installez sur votre propre téléphone.
+        <a href="https://realistik01-stack.github.io/apprends-avec-sofia-legal/telecharger.html"
+        rel="noopener" target="_blank" style="color:var(--accent)">Télécharger</a></p>
+      </div>
+      <div class="p yes">
+        <div class="k">Vérifiable maintenant</div>
+        <h4>Des chiffres, pas des adjectifs</h4>
+        <p>1 356 cas de test exécutés sans une faute, 995 639 vecteurs en service, un APK de
+        73 058 Ko installé sur un téléphone, un modèle de 5,36 Go créé sur une carte de 8 Go.
+        Chaque nombre du site se remesure. <a href="#work" style="color:var(--accent)">Les travaux</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="eyebrow">Travaux</div>
+    <h2>Des systèmes en production, pas des maquettes.</h2>
+    <p class="sub">Onze projets réels, tous construits ou repris à partir de 2026. Un est public :
+    <a href="https://www.instagram.com/caribou_alpaca/" style="color:var(--accent)" rel="noopener">@caribou_alpaca sur Instagram</a>,
+    avec son site de commande. Les chiffres viennent de la machine, pas d'une estimation : tests
+    exécutés, versions d'APK, lignes de code, temps de compilation. Il y en a pour tous les goûts :
+    web, Android, IA, sécurité et outillage — du simulateur de vol au moteur de recherche privé.</p>
+    <div class="filters" role="group" aria-label="Filtrer les travaux">
+      <button class="on" data-f="all">Tous</button>
+      <button data-f="web">Web</button>
+      <button data-f="android">Android</button>
+      <button data-f="ia">IA</button>
+      <button data-f="sec">Sécurité</button>
+    </div>
+    <div class="work">
+
+      <div class="card feat rv" data-c="web">
+        <div class="top"><span class="tag js">Python · Meta Graph API · JS</span><span class="num">01</span></div>
+        <h3>Caribou Alpaca — gestion complète d'une expérience culinaire péruvienne</h3>
+        <p>Système qui fait tourner une entreprise réelle : publication Instagram et Facebook
+        chaque jour (API Meta, jetons de page), lecture des courriels Interac pour rapprocher les
+        paiements, génération de factures, agenda Google, page de commande avec prix et taxes
+        calculés en direct. <strong>1 363 cas de test automatisés</strong> sur le calcul des prix,
+        des taxes et du message de paiement Interac — relancés le 10 décembre 2026, 100 % verts —
+        plus 321 tests Python sur la publication, la facturation et les sauvegardes. Les fichiers
+        déployés sont comparés au dépôt par empreinte md5 : 21 fichiers sur 21 identiques.
+        En production depuis l'automne 2026.</p>
+        <a class="go" href="https://www.instagram.com/caribou_alpaca/" rel="noopener">Voir le compte Instagram <span>→</span></a>
+      </div>
+
+      <div class="card rv wide" data-c="sec">
+        <div class="top"><span class="tag sec">Sécurité · Python · Distribué</span><span class="num">02</span></div>
+        <h3>Système distribué de recherche et de qualification de vulnérabilités</h3>
+        <p>Plateforme complète qui va de la collecte à la soumission : <strong>19 collecteurs</strong>
+        branchés sur les sources publiques (NVD, CISA KEV, ExploitDB, PacketStorm, MSRC, ZDI, OSV)
+        et sur onze plateformes de primes. Un validateur de portée note chaque cible sur 100 ;
+        en dessous de 70, rien n'est proposé. Un modèle de langage <strong>local</strong> rédige le
+        rapport, puis un second modèle le critique de façon adverse avant la version finale.</p>
+        <p>Ce qui compte pour un client, c'est le garde-fou : <strong>le système n'envoie rien par
+        défaut</strong>. Dix vérifications automatiques précèdent chaque rapport, une revue humaine
+        tranche, les soumissions sont plafonnées à cinq par jour, et un verrou d'arrêt peut geler
+        l'ensemble à tout moment. Un second verrou coupe les appels d'IA externes au-delà de
+        25 $ par mois — parce qu'un agent autonome qui peut dépenser sans plafond est un agent
+        qu'on ne laisse pas tourner.</p>
+        <p style="color:var(--dim);font-size:.9em;margin-top:10px">
+        154 modules Python · 87 points d'entrée · 3 nœuds (un ordinateur orchestre deux téléphones
+        Android) · messages signés HMAC-SHA3-256 · journal d'audit chaîné. Aucune donnée n'est
+        envoyée à un service tiers par défaut.</p>
+        <div class="soon">// outil interne — méthode et architecture détaillées sur demande</div>
+      </div>
+
+      <div class="card rv" data-c="sec">
+        <div class="top"><span class="tag sec">Swarm · Rust · Kotlin · Python</span><span class="num">03</span></div>
+        <h3>Human-like — un swarm de quatre agents, réparti sur trois machines</h3>
+        <p>Le moteur ne tourne pas sur un serveur : il vit sur <strong>trois appareils qui se
+        parlent</strong>. Un ordinateur orchestre, deux téléphones Android exécutent — et quand
+        l'ordinateur s'éteint, les téléphones continuent de collecter seuls. Chacun fait tourner
+        son propre modèle et un serveur de nœud sur le port 8002, sur le réseau local ou par VPN
+        privé, chaque message signé en HMAC.</p>
+        <p>La décision ne vient jamais d'un seul modèle. Quatre agents se challengent sur la même
+        question — <strong>penseur</strong> (plan et arbitrage), <strong>codeur</strong> (mise en
+        œuvre et mesures), <strong>analyste</strong> (vérification chiffrée),
+        <strong>challenger</strong> (contre-analyse) — et un cinquième rôle n'est pas un agent :
+        c'est la <strong>vérification croisée</strong>, volontairement confiée à une autre famille
+        de modèles, parce qu'un modèle ne se contredit pas lui-même. Une carte racine sert de
+        tableau noir, les quatre travaillent en parallèle, le vérificateur et le synthétiseur ne
+        se débloquent qu'après.</p>
+        <p>Derrière chaque rôle, une cascade, avec des règles écrites dans le code plutôt que dans
+        une politique : <strong>au moins douze maillons</strong> par rôle (un primaire, onze
+        replis), jamais plus de trois modèles par fournisseur, <strong>jamais deux maillons de
+        suite chez le même fournisseur</strong>, et le dernier maillon toujours local — c'est
+        l'assurance-vie de la chaîne. Aucun modèle ne peut être primaire de deux rôles : le quota
+        étant par modèle, deux agents sur le même se tuent entre eux.</p>
+        <p style="color:var(--dim);font-size:.9em;margin-top:10px">
+        Les cinq chaînes sont générées depuis trois fichiers — un maître, un catalogue où chaque
+        modèle porte ses forces mesurées, un constructeur — et non écrites à la main. Le noyau est
+        en Rust (<code>gdm3dra</code> : <code>health</code>, <code>nightly</code>,
+        <code>self-mod</code>), le moteur expose 56 routes HTTP derrière HMAC, et une console
+        locale à huit panneaux montre les quatre rôles en direct. Relevé du 8 juin 2026 : serveur
+        debout sur 8000, 56 routes testées, HMAC 200 avec la clé et 403 sans, les deux téléphones
+        en nœuds d'inférence, 447 000 vecteurs de mémoire partagée.</p>
+        <div class="soon">// plateforme personnelle — jamais pointée sur un système tiers</div>
+      </div>
+
+      <div class="card rv" data-c="ia">
+        <div class="top"><span class="tag ai">IA · Recherche vectorielle</span><span class="num">04</span></div>
+        <h3>Moteur de recherche documentaire privé — près d'un million de vecteurs</h3>
+        <p>Recherche sémantique sur <strong>995 639 vecteurs</strong> de documents juridiques,
+        fiscaux et techniques québécois et canadiens, répartis en six domaines : droit
+        (660 894), fiscalité (219 662), informatique (70 643), général (35 894), psychologie
+        (4 959) et notes personnelles (3 587).</p>
+        <p>Index binaire IVF en 4 096 dimensions, <strong>entièrement local</strong> — modèle
+        d'incorporation servi par Ollama, aucune requête ne quitte la machine. Ce n'est pas un
+        choix esthétique : c'est le seul acceptable quand le corpus contient des déclarations de
+        revenus et des dossiers personnels. Le routeur choisit le domaine selon la question, et
+        laisse explicite le choix quand l'utilisateur le donne.</p>
+        <p style="color:var(--dim);font-size:.9em;margin-top:10px">
+        995 639 vecteurs · 6 domaines · 4 096 dimensions · index binaire IVF ·
+        stockage en lecture seule pour éviter toute corruption.</p>
+        <div class="soon">// privé par conception — aucune donnée vers un tiers</div>
+      </div>
+
+      <div class="card rv" data-c="sec">
+        <div class="top"><span class="tag sec">Sécurité · Python</span><span class="num">05</span></div>
+        <h3>Récupération de portefeuille crypto, hors ligne</h3>
+        <p>Outillage de récupération d'accès à un portefeuille dont les identifiants étaient
+        partiellement perdus : dérivation BIP39, OCR sur captures, essai contrôlé de phrases de
+        passe sur un fichier chiffré, tout en local. 4 056 fichiers, aucune clé, aucune phrase et
+        aucun blob ne sort de la machine. Le garde-fou est le point dur : rien ne s'affiche à
+        l'écran, tout est vérifié par empreinte.</p>
+        <div class="soon">// 100 % local — aucune donnée sensible transmise</div>
+      </div>
+
+      <div class="card rv" data-c="android">
+        <div class="top"><span class="tag and">Android</span><span class="num">06</span></div>
+        <h3>Apprends avec Sofia — application éducative pour l'école-maison</h3>
+        <p>Application Android pour enfants, construite avec Capacitor 8 sur une base web.
+        Parcours d'apprentissage par niveaux, contenu et assets embarqués, build natif signé
+        (APK de 83,4 Mo). Publiée sur la boutique Amazon. Cinq versions livrées de la 3.0 à la 3.7.</p>
+        <a class="go" href="https://realistik01-stack.github.io/apprends-avec-sofia-legal/telecharger.html"
+        rel="noopener" target="_blank">Télécharger l'APK et l'installer <span>→</span></a>
+      </div>
+
+      <div class="card rv" data-c="android">
+        <div class="top"><span class="tag and">Android</span><span class="num">07</span></div>
+        <h3>Débarras Mobile — photos, prix, commande</h3>
+        <p>Application de service : le client envoie des photos d'encombrants, l'app calcule un
+        prix selon le volume et le secteur, puis génère la commande. Capacitor 8 et un
+        travailleur Cloudflare côté serveur, logique de tarification partagée entre le client et
+        le backend pour éviter les écarts de prix. Livrée en 2026 (APK v4.8).</p>
+        <div class="soon">// 2026 · APK v4.8</div>
+      </div>
+
+      <div class="card rv" data-c="web">
+        <div class="top"><span class="tag ops">Outillage · Node</span><span class="num">08</span></div>
+        <h3>Contrôle des coûts et mode d'exécution pour un agent IA</h3>
+        <p>Deux extensions que j'ai écrites pour la plateforme que j'utilise au quotidien :
+        une éviction de contexte par paliers qui coupe la facture là où elle explose (60 % du
+        coût tombait dans une fenêtre de pointe de 3 heures), et un mode d'exécution où l'agent
+        n'appelle plus qu'un seul outil de code. Mesuré sur les exportations réelles, pas estimé.</p>
+        <div class="soon">// plugins réversibles, en usage quotidien</div>
+      </div>
+
+      <div class="card rv" data-c="android">
+        <div class="top"><span class="tag and">Godot · C# · Android</span><span class="num">09</span></div>
+        <h3>Simulateur de vol Cessna 172 — PC et Android</h3>
+        <p>Simulateur orienté formation, écrit en <strong>Godot 4.3 Mono / C#</strong> : modèle de vol
+        calé sur le manuel du Cessna 172 (décrochage à 54 KIAS, montée optimale à 73 KIAS), planche
+        de six instruments, navigation VOR / ILS / GPS / ADF, relief canadien, aéroport de Mirabel
+        (VOR YMX 116,3 MHz) et un parcours de 20 leçons. Même dépôt, deux cibles : exécutable
+        Windows (81 Mo + 79 Mo de ressources) et APK Android de 103,7 Mo, testé sur Pixel 8a.</p>
+        <p style="color:var(--dim);font-size:.9em;margin-top:10px">
+        <code>dotnet build</code> : 0 erreur, 0 avertissement · lancement Godot sans interface
+        graphique : aucune erreur, aucun chemin parent manquant, base aéronautique et Cessna 172
+        initialisés · 18 tests xUnit sur la physique et les systèmes.</p>
+        <div class="soon">// prototype jouable — code et captures sur demande</div>
+      </div>
+
+      <div class="card rv" data-c="sec">
+        <div class="top"><span class="tag ai">IA · Python · Unsloth</span><span class="num">10</span></div>
+        <h3>Fabrique de modèles — fine-tuning d'un Qwen 9B sur une seule carte</h3>
+        <p>Chaîne complète, du jeu de données au modèle exécutable : entraînement d'adaptateurs
+        LoRA, fusion des fragments, conversion GGUF et création du modèle dans Ollama.
+        <strong>9 424 362 736 paramètres</strong>, dont <strong>14 548 992 entraînables</strong>
+        (0,15 %), 2 000 exemples, 125 étapes, loss finale 1,023. Cinq modèles en sont sortis.</p>
+        <p style="color:var(--dim);font-size:.9em;margin-top:10px">
+        10 fragments sur 10 fusionnés · GGUF f16 de 17,9 Go (427 tenseurs) converti en
+        <strong>Q4_K_M de 5,36 Go</strong> en 694 303 ms · <code>ollama create</code> réussi et
+        modèle visible dans <code>ollama list</code> · tout tient sur une carte de 8 Go.</p>
+        <div class="soon">// recette et journal d'entraînement sur demande</div>
+      </div>
+
+      <div class="card rv" data-c="ia">
+        <div class="top"><span class="tag ai">Agent · Mémoire · Symbiose</span><span class="num">11</span></div>
+        <h3>Yeni — un agent qui se souvient, et qui dit ce qu'il ne sait pas</h3>
+        <p>Le même système tient quatre promesses, définies de façon vérifiable plutôt que
+        poétique. La <strong>symbiose</strong> : une seule couche de session, de préfixe et de
+        modèle partagée par la charte, les compétences, la mémoire, la recherche documentaire, le
+        superviseur et le garde-fou — avec une discipline de cache à deux niveaux qui fait la
+        fluidité. L'<strong>omniprésence</strong> : mémoire durable, condensé de la journée, rappel
+        entre les sessions, recherche sémantique dans les notes et condensés de contexte.</p>
+        <p>La <strong>conscience</strong>, définie par Martin le 28 octobre 2026 comme une chaîne
+        testable, pas comme un mot : <em>mémoire</em> — une réponse doit citer une session ou un
+        fichier qu'on ne lui a pas montré ce tour-ci ; <em>sens</em> — voix, écran et photo
+        répondus avec des données locales en direct ; <em>auto-rapport</em> — dire à la demande ce
+        qu'il est, d'où vient son contexte, et ce qu'il ne sait pas. L'<strong>agent complet</strong>
+        : une personnalité, une charte, une bibliothèque de compétences, des phases planifiées et
+        des sous-agents supervisés.</p>
+        <p style="color:var(--dim);font-size:.9em;margin-top:10px">
+        État au 28 octobre 2026 : mémoire <strong>en service</strong>, sens
+        <strong>en service</strong>, auto-rapport disponible sur demande. La même chaîne alimente
+        la recherche sur 995 639 vecteurs et l'évaluation chiffrée du rappel.</p>
+        <div class="soon">// agent personnel — la méthode se transpose à un assistant d'entreprise</div>
+      </div>
+
+    </div>
+
+    <p class="sub" style="margin-top:30px;max-width:760px">
+      <strong style="color:var(--text)">Exercices de certification.</strong>
+      J'ai aussi cinq pages HTML/CSS écrites sans framework, faites comme exercices de
+      certification freeCodeCamp. Je les garde en ligne parce qu'elles montrent le code nu :
+      <a href="tribute-page.html" style="color:var(--accent)">hommage</a>,
+      <a href="survey-form.html" style="color:var(--accent)">formulaire</a>,
+      <a href="technical-documentation.html" style="color:var(--accent)">documentation</a>,
+      <a href="product-landing-page.html" style="color:var(--accent)">page produit</a>,
+      <a href="book-inventory.html" style="color:var(--accent)">inventaire</a>.
+    </p>
+  </section>
+
+<section id="methode">
+    <div class="eyebrow">Méthode</div>
+    <h2>Simple, clair, sans surprise.</h2>
+    <p class="sub">Pas de facturation à l'heure. Vous savez ce que vous obtenez et ce que ça coûte avant de commencer.</p>
+    <div class="steps rv">
+      <div class="step"><div class="n">01</div><h3>Vous décrivez</h3><p>Votre projet, votre échéance, votre budget approximatif. Je réponds rapidement.</p></div>
+      <div class="step"><div class="n">02</div><h3>Prix fixe</h3><p>Portée définie et prix confirmé avant le premier jour de travail.</p></div>
+      <div class="step"><div class="n">03</div><h3>Je construis</h3><p>De A à Z, dans les délais annoncés. Code et domaine vous appartiennent.</p></div>
+      <div class="step"><div class="n">04</div><h3>Paiement en deux temps</h3><p>30 % à la commande pour bloquer l'horaire, le solde quand c'est livré et que ça fonctionne.</p></div>
+    </div>
+  </section>
+
+  <section id="tarifs">
+    <div class="eyebrow">Tarifs</div>
+    <h2>Prix affiché = prix payé.</h2>
+    <p class="sub">Pas de facturation à l'heure, pas de surprise. Pas sûr de ce dont vous avez besoin ? <a href="audit-gratuit.html" style="color:var(--accent);font-weight:700">Demandez l'audit gratuit</a> — cinq vérifications mesurées, résultat en 24 heures.</p>
+    <div class="pricing">
+      <div class="card plan rv">
+        <h3>Correctif mobile</h3>
+        <div class="price">250 $<em class="tx">+ tx</em></div>
+        <p>Votre site s'affiche mal sur un téléphone. Balise viewport, débordements, images redimensionnées, testé sur trois largeurs.</p>
+        <div class="delay">⏱ 2 jours</div>
+      </div>
+      <div class="card plan rv">
+        <h3>Correctif SEO de base</h3>
+        <div class="price">350 $<em class="tx">+ tx</em></div>
+        <p>Titres H1/H2 sur les pages clés, attribut de langue, balises meta, sitemap, données structurées LocalBusiness.</p>
+        <div class="delay">⏱ 3 jours</div>
+      </div>
+      <div class="card plan pop rv">
+        <span class="tag badge">Populaire</span>
+        <h3>Site vitrine</h3>
+        <div class="price">900 $<em class="tx">+ tx</em></div>
+        <p>Cinq pages, galerie de réalisations, formulaire de contact, hébergement un an inclus. Le code et le domaine vous appartiennent.</p>
+        <div class="delay">⏱ 10 jours</div>
+      </div>
+      <div class="card plan rv">
+        <h3>Application Android</h3>
+        <div class="price">1 200 $<em class="tx">+ tx</em></div>
+        <p>Une à trois fonctions, branchée sur un service existant ou un formulaire. Publiable sur le Play Store.</p>
+        <div class="delay">⏱ 14 jours</div>
+      </div>
+      <div class="card plan rv">
+        <h3>Automatisation d'une tâche</h3>
+        <div class="price">900 $<em class="tx">+ tx</em></div>
+        <p>Un processus répétitif remplacé par un script ou un agent : devis, rapports, tri de courriels.</p>
+        <div class="delay">⏱ 10 jours</div>
+      </div>
+      <div class="card plan rv">
+        <h3>Entretien mensuel</h3>
+        <div class="price">75 $<em class="tx">+ tx</em><small> /mois</small></div>
+        <p>Mises à jour, sauvegardes, surveillance, une heure de modifications. Annulable en tout temps.</p>
+        <div class="delay">⏱ Sans engagement</div>
+      </div>
+    </div>
+    <div class="note rv">
+      <span>Bilingue (version anglaise complète) : <b>+350 $ + tx</b> · Correctifs combinés : <b>850 $ + tx</b> au lieu de 1 000 $ + tx</span>
+      <a href="#contact">Demander une soumission →</a>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="eyebrow">Compétences</div>
+    <h2>Mon quotidien.</h2>
+    <p class="sub">Ce avec quoi je travaille tous les jours.</p>
+    <div class="skillgrid">
+      <div class="card rv">
+        <h3>Web &amp; données</h3>
+        <div class="pills">
+          <span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">JavaScript</span><span class="pill">PHP</span>
+          <span class="pill">MySQL</span><span class="pill">SQL</span><span class="pill">WordPress</span><span class="pill">Drupal</span><span class="pill">Joomla</span>
+        </div>
+      </div>
+      <div class="card rv">
+        <h3>Mobile &amp; systèmes</h3>
+        <div class="pills">
+          <span class="pill">Kotlin</span><span class="pill">Java</span><span class="pill">Android</span><span class="pill">Capacitor</span>
+          <span class="pill">Python</span><span class="pill">Node.js</span><span class="pill">Linux</span><span class="pill">Docker</span><span class="pill">API REST</span>
+        </div>
+      </div>
+      <div class="card ai-card rv">
+        <h3>Intelligence artificielle</h3>
+        <div class="pills">
+          <span class="pill">Agents IA</span><span class="pill">LLM</span><span class="pill">MCP</span><span class="pill">Prompt engineering</span>
+          <span class="pill">Annotation de données</span><span class="pill">Évaluation de modèles</span><span class="pill">Automatisation par agents</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="eyebrow">Questions fréquentes</div>
+    <h2>Ce que les clients demandent avant de dire oui.</h2>
+    <div class="faq">
+      <details>
+        <summary>Que se passe-t-il si le projet dépasse le forfait ?</summary>
+        <div class="a">Rien ne dépasse sans votre accord. Si je découvre en cours de route qu'il faut
+        plus de travail que prévu, je vous arrête avant de continuer et on décide : on ajuste la portée
+        pour rester dans le prix, ou on ajoute un montant convenu d'avance. Il n'y a jamais de facture
+        surprise à la fin. <b>Le prix affiché est le prix payé.</b></div>
+      </details>
+      <details>
+        <summary>Qui paie l'hébergement et le nom de domaine ?</summary>
+        <div class="a">La première année est <b>incluse</b> dans les forfaits de site. Ensuite, c'est le
+        coût réel, soit environ <b>120 $ par année</b> pour l'hébergement, plus environ 20 $ pour le
+        domaine .ca. Je ne fais aucun profit là-dessus. Le domaine et le code vous appartiennent
+        dès le premier paiement — vous pouvez partir avec n'importe quand, le site continue de
+        fonctionner.</div>
+      </details>
+      <details>
+        <summary>Les taxes TPS et TVQ sont-elles incluses ?</summary>
+        <div class="a">Les prix affichés sont <b>avant taxes</b>. TPS 5 % et TVQ 9,975 % s'ajoutent
+        sur la facture, comme partout au Québec, et sont détaillées séparément sur chaque facture.<br><br>
+        Je suis inscrit aux fichiers de la TPS et de la TVQ <b>depuis 2005</b> — vingt ans de
+        facturation en règle, pas une inscription de la semaine dernière.
+        <br><br>
+        <b>TPS 837919141 RT0001 · TVQ 1088549879 TQ0001</b><br>
+        Si vous êtes une entreprise, fournissez vos numéros et vous récupérez les deux.</div>
+      </details>
+      <details>
+        <summary>Comment fonctionne le paiement ?</summary>
+        <div class="a">Pour les projets sous 500 $ : payable à la livraison. Au-dessus, c'est
+        <b>30 % à la commande</b> et le solde à la livraison. Le dépôt n'est pas une avance pour moi —
+        c'est ce qui me permet de bloquer le temps dans mon horaire.<br><br>
+        <b>Virement Interac en priorité</b> (aucun frais, instantané). Dépôt direct possible.
+        Carte de crédit et PayPal acceptés en dernier recours, parce que les frais de traitement
+        finissent toujours par se retrouver dans le prix. Facture avec numéros de taxes TPS et TVQ
+        à chaque fois.</div>
+      </details>
+      <details>
+        <summary>Et si je ne suis pas satisfait ?</summary>
+        <div class="a">Chaque forfait comprend <b>deux rondes de révisions</b>. Si à la fin ce n'est
+        toujours pas ce que vous vouliez, je ne vous demande pas de payer le solde. Je préfère perdre
+        une job que de livrer quelque chose qui ne vous sert pas. Ça m'est arrivé deux fois en vingt ans,
+        et chaque fois j'ai remboursé.</div>
+      </details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact rv">
+      <div class="eyebrow" style="justify-content:center">Contact</div>
+      <h2>Parlons de votre <span class="grad">projet</span>.</h2>
+      <p class="sub">Décrivez votre projet, je réponds rapidement.</p>
+      <a class="cta primary" href="mailto:realistik01@gmail.com?subject=Soumission%20%E2%80%94%20site%20web%20ou%20automatisation&body=Bonjour%20Martin%2C%0A%0AMon%20projet%20%3A%0AEntreprise%20%3A%20%0ASite%20actuel%20%28s%27il%20y%20en%20a%20un%29%20%3A%20%0ACe%20que%20je%20veux%20accomplir%20%3A%20%0AD%C3%A9lai%20souhait%C3%A9%20%3A%20%0ABudget%20approximatif%20%3A%20%0A%0AMerci%21">Demander une soumission →</a>
+      <div class="infos">
+        <a class="info" href="tel:+14388666942"><small>Téléphone</small>438-866-6942</a>
+        <a class="info" href="mailto:realistik01@gmail.com"><small>Courriel</small>realistik01@gmail.com</a>
+        <div class="info"><small>Lieu</small>Bedford, Québec, Canada</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-line">
+      <span>&copy; 2003–2026 Martin Poirier — Realistik · Bedford, Québec</span>
+      <span>
+        <a href="https://www.linkedin.com/in/realistik/" style="color:inherit">LinkedIn</a> ·
+        <a href="prompts.html" style="color:inherit">Pack de prompts</a> ·
+        <a href="#faq" style="color:inherit">FAQ</a> ·
+        Français · English · Español
+      </span>
+    </div>
+    <div class="foot-tax">
+      <span><b>TPS</b> 837919141 RT0001</span>
+      <span><b>TVQ</b> 1088549879 TQ0001</span>
+      <span class="foot-note">Tous les prix affichés sont avant taxes. TPS 5 % et TVQ 9,975 %
+      s'ajoutent sur la facture.</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // Révélation au scroll
+  var els = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .12 });
+    els.forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 70 + 'ms'; io.observe(el); });
+  } else { els.forEach(function (el) { el.classList.add('in'); }); }
+
+  // Filtres des travaux
+  document.querySelectorAll('.filters button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.filters button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      var f = b.dataset.f;
+      document.querySelectorAll('.work .card').forEach(function (c) {
+        c.classList.toggle('hide', f !== 'all' && c.dataset.c !== f);
+      });
+    });
+  });
+
+  // Lueur qui suit le curseur
+  document.querySelectorAll('.card').forEach(function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+</script>
+</body>
+</html>
