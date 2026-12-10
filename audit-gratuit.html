@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Audit de site gratuit — 5 vérifications mesurées | Martin Poirier</title>
-<meta name="description" content="Audit gratuit de votre site web : affichage mobile, structure des titres, langue déclarée, poids de la page, vitesse. Cinq vérifications mesurées, résultat en 24 heures. Québec.">
+<title>Audit éclair de sécurité gratuit — 5 vérifications | Martin Poirier</title>
+<meta name="description" content="Cinq vérifications de sécurité sur votre site, avec les preuves et les commandes pour les refaire : en-têtes, authentification, fichiers exposés, versions, TLS. Gratuit, en 24 heures.">
 <meta name="theme-color" content="#05070d">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://realistik01-stack.github.io/portfolio/audit-gratuit.html">
@@ -272,71 +272,81 @@
 
 <section id="top">
   <div class="wrap">
-    <div class="eyebrow">Audit gratuit</div>
-    <h2 style="max-width:820px">Cinq choses que je vérifie sur votre site, avec les chiffres.</h2>
-    <p class="sub" style="max-width:760px">
-      Pas de « votre site a besoin d'une refonte ». Je mesure cinq points précis, je vous donne
-      les résultats bruts, et vous décidez quoi faire — avec moi ou sans moi.
-    </p>
+    <div class="eyebrow">Audit éclair — gratuit</div>
+    <h2 style="max-width:860px">Cinq vérifications de sécurité sur votre site, avec les preuves.</h2>
+    <p class="sub" style="max-width:780px">
+      Pas de « votre site a besoin d'une refonte ». Je vérifie cinq points précis, je vous donne
+      les résultats bruts et les commandes pour les reproduire vous-même, et vous décidez quoi
+      faire — avec moi ou sans moi. Aucune exploitation, aucun test destructif : uniquement de
+      l'observation sur ce qui est public.</p>
 
-    <div class="acheck">
+    <div class="acheck rv" style="margin-top:28px">
       <div class="item"><div class="num2">01</div><div>
-        <h4>L'affichage sur téléphone</h4>
-        <p>Est-ce que la page a une balise <code>viewport</code> ? Sans elle, le site s'affiche en
-        miniature et le client doit zoomer avec deux doigts.</p>
-        <p class="why">Pourquoi ça compte : la majorité des recherches locales se font sur cellulaire.</p>
+        <h4>Les en-têtes de sécurité</h4>
+        <p>Présence de <code>Content-Security-Policy</code>, <code>Strict-Transport-Security</code>,
+        <code>X-Frame-Options</code> et <code>X-Content-Type-Options</code>. Sans eux : clickjacking
+        possible, contenu mixte toléré, downgrade HTTPS.</p>
+        <p class="why">Pourquoi ça compte : c'est la première couche, et la moins chère à corriger.</p>
       </div></div>
       <div class="item"><div class="num2">02</div><div>
-        <h4>La structure des titres</h4>
-        <p>Combien de H1 et de H2 contient la page d'accueil ? Un site sans H1, c'est un document
-        sans titre : Google doit deviner le sujet.</p>
-        <p class="why">Pourquoi ça compte : c'est le premier signal que Google lit pour classer la page.</p>
+        <h4>L'authentification et les sessions</h4>
+        <p>Page d'administration exposée, formulaire sans limitation de tentatives, cookie de
+        session sans <code>HttpOnly</code> ni <code>Secure</code>, connexion qui accepte encore
+        HTTP.</p>
+        <p class="why">Pourquoi ça compte : la majorité des incidents réels commencent par un
+        compte pris, pas par un exploit sophistiqué.</p>
       </div></div>
       <div class="item"><div class="num2">03</div><div>
-        <h4>La langue déclarée</h4>
-        <p>Le site dit-il <code>fr-CA</code>, <code>fr-FR</code>, ou rien du tout ? Le français de
-        France dit à Google que le contenu vise la France.</p>
-        <p class="why">Pourquoi ça compte : pour une entreprise québécoise, c'est un signal contre vous.</p>
+        <h4>Les fichiers qui ne devraient pas être là</h4>
+        <p>Sauvegardes accessibles, <code>.env</code>, <code>.git</code>, listes de répertoire
+        ouvertes, pages de test oubliées. Un fichier oublié vaut souvent plus qu'une faille.</p>
+        <p class="why">Pourquoi ça compte : aucune compétence requise pour l'exploiter.</p>
       </div></div>
       <div class="item"><div class="num2">04</div><div>
-        <h4>Le poids de la page</h4>
-        <p>Kilo-octets de HTML, nombre de fichiers JavaScript, nombre d'images sans chargement
-        différé. Ce sont les trois causes habituelles d'un site lent sur un réseau mobile.</p>
-        <p class="why">Pourquoi ça compte : chaque seconde de chargement fait partir des visiteurs.</p>
+        <h4>Les versions exposées et les dépendances connues</h4>
+        <p>Numéro de version affiché dans les en-têtes, le HTML ou un fichier de licence, puis
+        confrontation aux vulnérabilités publiques connues pour cette version.</p>
+        <p class="why">Pourquoi ça compte : un CMS non mis à jour est une porte ouverte dont la clé
+        est publiée.</p>
       </div></div>
       <div class="item"><div class="num2">05</div><div>
-        <h4>Les traces visibles</h4>
-        <p>Messages d'erreur qui s'affichent à tout le monde, courriels de gabarit restés en place,
-        marqueurs de code visibles, titre vide. Les petites choses qui font perdre confiance.</p>
-        <p class="why">Pourquoi ça compte : un client qui doute ne vous écrit pas.</p>
+        <h4>Le certificat et le chiffrement</h4>
+        <p>Version de TLS acceptée, expiration du certificat, redirection HTTP vers HTTPS, noms
+        alternatifs. Un certificat qui expire dans deux semaines est une panne annoncée.</p>
+        <p class="why">Pourquoi ça compte : un navigateur qui affiche « non sécurisé » coûte plus
+        cher qu'un correctif.</p>
       </div></div>
     </div>
 
-    <div class="quote">
-      « Un audit honnête dit aussi ce qui va bien. Sur plusieurs sites que j'ai regardés
-      récemment, l'affichage mobile était correct et le problème était ailleurs. Je le dis
-      quand c'est le cas — ça ne m'aide pas à vendre, mais ça m'aide à dormir. »
+    <div class="quote" style="margin-top:34px">
+      « L'audit éclair ne dit pas que votre site est sûr. Il dit ce qui est visible depuis
+      l'extérieur, ce que n'importe qui peut voir. Si tout est propre, je vous le dis — et je vous
+      dis aussi ce qu'un test plus poussé chercherait. »
     </div>
 
-    <div class="formbox">
-      <h2 style="font-size:clamp(1.4rem,3vw,2rem)">Demandez l'audit de votre site.</h2>
+    <div class="formbox" style="margin-top:34px">
+      <h3 style="margin-top:0">Demandez l'audit éclair de votre site.</h3>
       <p>Écrivez-moi l'adresse de votre site. Je vous renvoie le rapport par courriel en 24 heures
-      ouvrables. C'est gratuit, il n'y a pas de vente déguisée, et vous pouvez me dire non après.</p>
-      <a class="cta primary" href="mailto:realistik01@gmail.com?subject=Demande%20d%27audit%20gratuit&body=Bonjour%20Martin%2C%0A%0AL%27adresse%20de%20mon%20site%20%3A%20%0A%0AMon%20nom%20%3A%20%0AMon%20entreprise%20%3A%20%0A%0AMerci%21">Demander mon audit gratuit →</a>
+      ouvrables, avec les preuves et les commandes pour refaire chaque vérification.</p>
+      <a class="cta primary" href="mailto:realistik01@gmail.com?subject=Audit%20%C3%A9clair%20gratuit&body=Bonjour%20Martin%2C%0A%0AL%27adresse%20de%20mon%20site%20%3A%20%0A%0AMon%20nom%20%3A%20%0AMon%20entreprise%20%3A%20%0A%0AMerci%21">Demander mon audit éclair →</a>
       <p style="margin-top:22px;font-size:.86rem;color:var(--dim)">
         Ou appelez : <a href="tel:+14388666942" style="color:var(--accent)">438-866-6942</a>
       </p>
+      <p style="font-size:.84rem;color:var(--dim);margin-bottom:0">
+        Je ne teste que ce que vous m'autorisez à tester. Pour un mandat complet, le périmètre est
+        signé avant le premier test.</p>
     </div>
   </div>
 </section>
 
 <footer>
-  <span>&copy; 2026 Martin Poirier — Realistik · Bedford, Québec</span>
+  <span>&copy; 2003–2026 Martin Poirier — Realistik · Bedford, Québec</span>
   <span>
     <a href="https://www.linkedin.com/in/realistik/" style="color:inherit">LinkedIn</a> ·
     <a href="index.html" style="color:inherit">Accueil</a> ·
     Français · English · Español
   </span>
 </footer>
+
 </body>
 </html>
